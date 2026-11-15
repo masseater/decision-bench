@@ -2,14 +2,14 @@ import { LabelStatsSchema, SummarySchema } from "bench-summary/schema";
 import type { Summary, Support } from "bench-summary/schema";
 import { DateTime, Effect, Number as Num, Schema, pipe, Array as Arr } from "effect";
 
-import { DetailSchema, reusePrior } from "./detail.ts";
-import { ItemSchema } from "./item.ts";
-import type { Item, Scored } from "./item.ts";
-import { makeOpenRouterAdapter } from "./openrouter.ts";
-import type { DecisionAdapter } from "./openrouter.ts";
-import { runBench } from "./runtime.ts";
-import { metric, usage } from "./score.ts";
-import { benchPath, dataPath, modelSlug, readJsonl, readText, writeJson } from "./store.ts";
+import { DetailSchema, reusePrior } from "#/detail.ts";
+import { ItemSchema } from "#/item.ts";
+import type { Item, Scored } from "#/item.ts";
+import { makeOpenRouterAdapter } from "#/openrouter.ts";
+import type { DecisionAdapter } from "#/openrouter.ts";
+import { runBench } from "#/runtime.ts";
+import { metric, usage } from "#/score.ts";
+import { benchPath, dataPath, modelSlug, readJsonl, readText, writeJson } from "#/store.ts";
 
 const CONCURRENCY = 4;
 

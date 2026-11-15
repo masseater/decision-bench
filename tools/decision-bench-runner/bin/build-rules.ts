@@ -1,9 +1,9 @@
 import { Effect, Number as Num, Schema, Array as Arr, pipe } from "effect";
 
-import { NOUL_CRITERIA } from "./item.ts";
-import type { Item, NoulItem } from "./item.ts";
-import { askThrice, splitOf as splitByVotes, tally, writeLabeled } from "./label.ts";
-import { Opus, runBench } from "./runtime.ts";
+import { NOUL_CRITERIA } from "#/item.ts";
+import type { Item, NoulItem } from "#/item.ts";
+import { askThrice, splitOf as splitByVotes, tally, writeLabeled } from "#/label.ts";
+import { Opus, runBench } from "#/runtime.ts";
 
 const TASK = "rules";
 const PAIRS_PER_ROUND = 5;
