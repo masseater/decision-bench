@@ -1,8 +1,8 @@
 import { Array as Arr, Number as Num, Record as Rec, pipe } from "effect";
 import { ConfusionMatrix } from "ml-confusion-matrix";
 
-import { NOUL_THRESHOLD } from "./item.ts";
-import type { Item, Scored } from "./item.ts";
+import { NOUL_THRESHOLD } from "#/entities/item/index.ts";
+import type { Item, Scored } from "#/entities/item/index.ts";
 
 export const NONE = 0;
 export const FULL = 1;

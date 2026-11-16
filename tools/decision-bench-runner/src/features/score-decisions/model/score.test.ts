@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { Item, Outcome } from "./item.ts";
+import type { Item, Outcome } from "#/entities/item/index.ts";
+
 import { metric, usage } from "./score.ts";
 
 const NONE = 0;

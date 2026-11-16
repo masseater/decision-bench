@@ -19,10 +19,10 @@ import {
   Order,
 } from "effect";
 
-import { DecisionSchema, NOUL_CRITERIA, OutcomeSchema } from "./item.ts";
-import type { ChoiceItem, Decision, Item, Outcome } from "./item.ts";
-import { toRequest } from "./label.ts";
-import { makeCache, modelSlug } from "./store.ts";
+import { DecisionSchema, NOUL_CRITERIA, OutcomeSchema } from "#/entities/item/index.ts";
+import type { ChoiceItem, Decision, Item, Outcome } from "#/entities/item/index.ts";
+import { toRequest } from "#/features/label-items/model/label.ts";
+import { makeCache, modelSlug } from "#/shared/lib/store.ts";
 
 export interface DecisionAdapter {
   readonly model: string;

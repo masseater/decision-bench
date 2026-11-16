@@ -2,10 +2,10 @@ import { LabelStatsSchema } from "bench-summary/schema";
 import type { TaskId } from "bench-summary/schema";
 import { Array as Arr, Effect, Number as Num, Option, Order, Record, Schema, pipe } from "effect";
 
-import { ItemSchema } from "./item.ts";
-import type { Item, Question } from "./item.ts";
-import { Opus } from "./runtime.ts";
-import { dataPath, toJson, writeJson, writeJsonl } from "./store.ts";
+import { ItemSchema } from "#/entities/item/index.ts";
+import type { Item, Question } from "#/entities/item/index.ts";
+import { Opus } from "#/shared/lib/runtime.ts";
+import { dataPath, toJson, writeJson, writeJsonl } from "#/shared/lib/store.ts";
 
 const SAMPLE_COUNT = 3;
 const UNANIMOUS = 1;

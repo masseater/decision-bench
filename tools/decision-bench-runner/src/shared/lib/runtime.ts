@@ -60,7 +60,7 @@ export class Opus extends Context.Service<
       request: Ask<Codec>,
     ) => Effect.Effect<Asked<Codec["Type"]>>;
   }
->()("decision-bench-runner/runtime/Opus") {}
+>()("decision-bench-runner/shared/lib/runtime/Opus") {}
 
 type OpusServices = FileSystem.FileSystem | ChildProcessSpawner.ChildProcessSpawner;
 
@@ -80,7 +80,7 @@ const makeStore = Effect.gen(function* makeStore() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const platform = yield* Effect.context<FileSystem.FileSystem | Path.Path>();
-  const root = path.resolve(import.meta.dirname, "..");
+  const root = path.resolve(import.meta.dirname, "../../..");
   const benchPath = (...segments: readonly string[]): string => path.join(root, ...segments);
   const makePersistedCache = Effect.fn("makePersistedCache")(function* makePersistedCache<
     Codec extends Schema.Codec<unknown, unknown>,

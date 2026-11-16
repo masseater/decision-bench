@@ -3,8 +3,8 @@ import { Number as Num, Option, Array as Arr, pipe, Record as Rec } from "effect
 import { brierScore, calibrationCurve, expectedCalibrationError } from "forecast-calibration-kit";
 import type { BinaryOutcome, Sample } from "forecast-calibration-kit";
 
-import { NOUL_THRESHOLD } from "./item.ts";
-import type { ChoiceItem, Decision, NoulItem, Scored } from "./item.ts";
+import { NOUL_THRESHOLD } from "#/entities/item/index.ts";
+import type { ChoiceItem, Decision, NoulItem, Scored } from "#/entities/item/index.ts";
 
 const NONE = 0;
 const FULL = 1;

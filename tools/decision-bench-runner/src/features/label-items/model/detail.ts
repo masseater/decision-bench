@@ -1,9 +1,9 @@
 import { Array as Arr, Effect, HashMap, Option, Schema, pipe } from "effect";
 
-import { OutcomeSchema } from "./item.ts";
-import type { Outcome } from "./item.ts";
-import type { DecisionAdapter } from "./openrouter.ts";
-import { readJson } from "./store.ts";
+import { OutcomeSchema } from "#/entities/item/index.ts";
+import type { Outcome } from "#/entities/item/index.ts";
+import type { DecisionAdapter } from "#/features/label-items/api/openrouter.ts";
+import { readJson } from "#/shared/lib/store.ts";
 
 export const DetailSchema = Schema.Struct({
   model: Schema.String,

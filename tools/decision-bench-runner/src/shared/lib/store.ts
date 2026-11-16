@@ -20,7 +20,7 @@ export class BenchStore extends Context.Service<
       keep: (value: Codec["Type"]) => boolean,
     ) => Effect.Effect<Cached<Codec["Type"]>, never, Scope.Scope>;
   }
->()("decision-bench-runner/store/BenchStore") {}
+>()("decision-bench-runner/shared/lib/store/BenchStore") {}
 
 export const benchPath = Effect.fn("benchPath")(function* benchPath(
   ...segments: readonly string[]

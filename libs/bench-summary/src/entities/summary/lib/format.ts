@@ -1,4 +1,4 @@
-import type { Interval } from "./summary.ts";
+import type { Interval } from "#/entities/summary/model/summary.ts";
 
 export const PERCENT = 100;
 export const PERCENT_DIGITS = 1;
