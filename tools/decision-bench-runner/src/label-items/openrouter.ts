@@ -43,7 +43,7 @@ const READOUT = "probabilities";
 
 /** @hime5 decision-bench-runner.openrouter.attribution */
 const ATTRIBUTION = {
-  "HTTP-Referer": "https://github.com/masseater/masseater.dev/bench",
+  "HTTP-Referer": "https://github.com/masseater/decision-bench",
   "X-OpenRouter-Title": "masseater.dev decision-bench",
   "X-OpenRouter-App-Visibility": "hidden",
 } as const;

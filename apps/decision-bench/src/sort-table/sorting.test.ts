@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 

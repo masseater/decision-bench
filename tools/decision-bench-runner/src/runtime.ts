@@ -83,7 +83,7 @@ const makeStore = Effect.gen(function* makeStore() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const platform = yield* Effect.context<FileSystem.FileSystem | Path.Path>();
-  const root = path.resolve(import.meta.dirname, "../../..");
+  const root = path.resolve(import.meta.dirname, "..");
   const benchPath = (...segments: readonly string[]): string => path.join(root, ...segments);
   const makePersistedCache = Effect.fn(function* makePersistedCache<
     Codec extends Schema.Codec<unknown, unknown>,

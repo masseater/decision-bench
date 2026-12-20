@@ -1,5 +1,5 @@
-import { Icon, Link, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Icon, Link, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { BookOpen } from "lucide";
 

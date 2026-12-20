@@ -20,7 +20,6 @@
     "simple-statistics": "catalog:"
   },
   "devDependencies": {
-    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "@types/seedrandom": "catalog:",
     "vite-plus": "catalog:stack"

@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
 import { decimal, percent, percentSign, usd, withInterval } from "#/benchmark/format.ts";

@@ -1,5 +1,5 @@
-import { PathSiteStage, pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { layout, page, pages } from "@masseater.dev/plover";
+import { PathSiteStage, pathSitePages } from "@r_masseater/cloudflare-site/path-site-pages";
+import { layout, page, pages } from "@r_masseater/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

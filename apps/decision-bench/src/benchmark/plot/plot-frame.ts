@@ -1,6 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Plot, PlotArea, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, PlotInset } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Plot, PlotArea, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, PlotInset } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

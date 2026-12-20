@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { verbatim } from "@r_masseater/plover";
 
 import { METRIC_NAMES, percent, percentSign, withInterval } from "#/benchmark/index.ts";
 import type { TaskEntry, TaskInfo } from "#/benchmark/index.ts";

@@ -1,7 +1,7 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Icon, Link, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Icon, Link, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { CircleAlert, ExternalLink, FlaskConical, Languages, Server, Sigma } from "lucide";

@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Order, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 

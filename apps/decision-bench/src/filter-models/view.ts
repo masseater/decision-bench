@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
 import { entriesOf, rankedModels, summary } from "#/benchmark/index.ts";

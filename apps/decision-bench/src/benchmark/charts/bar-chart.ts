@@ -1,7 +1,7 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { formatList, verbatim } from "@masseater.dev/plover";
-import { Mark, Series, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@r_masseater/plover";
+import { formatList, verbatim } from "@r_masseater/plover";
+import { Mark, Series, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
