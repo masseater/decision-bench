@@ -1,8 +1,8 @@
 import { formatNumber } from "@r_masseater/plover";
 import type { LocalizedText } from "@r_masseater/plover";
-import { PERCENT, PERCENT_DIGITS } from "bench-summary/schema";
-import type { Interval } from "bench-summary/schema";
 
+import { PERCENT, PERCENT_DIGITS } from "#/bench-summary/index.ts";
+import type { Interval } from "#/bench-summary/index.ts";
 import { messages } from "#/config/index.ts";
 
 /** @hime5 decision-bench.format.score-digits */

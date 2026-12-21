@@ -23,6 +23,13 @@ export default mergeConfig(
           { dependencies: ["miniflare"] },
       },
     },
+    run: {
+      tasks: {
+        "build:jnli": { command: "node bin/build-jnli.ts", cache: false },
+        "build:rules": { command: "node bin/build-rules.ts", cache: false },
+        bench: { command: "node bin/run-bench.ts", cache: false },
+      },
+    },
     test: { isolate: false },
   }),
 );

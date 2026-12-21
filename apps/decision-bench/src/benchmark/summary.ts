@@ -1,7 +1,8 @@
-import { SummarySchema } from "bench-summary/schema";
-import type { Summary } from "bench-summary/schema";
-import summaryJson from "bench-summary/summary";
 import { Option, Schema } from "effect";
+
+import { SummarySchema } from "#/bench-summary/index.ts";
+import type { Summary } from "#/bench-summary/index.ts";
+import summaryJson from "#/bench-summary/summary.json";
 
 export type ModelResult = Summary["models"][number];
 export type TaskResult = ModelResult["tasks"][number];

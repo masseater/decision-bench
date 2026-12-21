@@ -1,6 +1,7 @@
-import { TaskIdSchema } from "bench-summary/schema";
-import type { TaskId } from "bench-summary/schema";
 import { Option, Schema, Array as Arr, pipe } from "effect";
+
+import { TaskIdSchema } from "#/bench-summary/index.ts";
+import type { TaskId } from "#/bench-summary/index.ts";
 
 import referenceJson from "./english-reference.json";
 import { rankedModels } from "./ranking.ts";
