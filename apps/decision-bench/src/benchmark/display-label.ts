@@ -1,6 +1,7 @@
 import { verbatim } from "@r_masseater/plover";
 import type { LocalizedText } from "@r_masseater/plover";
-import { isSplitChoice } from "bench-summary/schema";
+
+import { isSplitChoice } from "#/bench-summary/index.ts";
 
 import type { ModelResult, TaskResult } from "./summary.ts";
 
