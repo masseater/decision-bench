@@ -16,4 +16,4 @@ vp run -r bench
 
 The runner asks each model the problems of both tasks, which are 2,434 pairs of sentences from [JGLUE](https://github.com/yahoojapan/JGLUE) to judge whether one follows from the other and 500 judgments of business rules, and rewrites the summary file that the leaderboard reads. Answers that are already stored are not asked again, so a run on a fresh checkout costs little.
 
-Every check of the repository runs through `vp run verify`. Each workspace has a README with its details.
+Every check of the repository runs through `vp run verify`. The README of the app has the details of the page and the runner.
