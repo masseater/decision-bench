@@ -1,7 +1,5 @@
-import type { LocalizedText } from "@r_masseater/plover";
 import { formatList, verbatim } from "@r_masseater/plover";
-import { Mark, Series, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Mark, Series, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -29,6 +27,8 @@ import type { Detail, Hover } from "#/benchmark/plot/index.ts";
 import { messages } from "#/config/index.ts";
 
 import type { ChartRow } from "./chart-row.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.bar-chart.label-width */
 const LABEL_WIDTH = 104;
@@ -181,7 +181,7 @@ const row = <Msg>({
     .on("pointerenter", hover.onEnter(point.key))
     .on("pointerleave", hover.onLeave)
     .children(
-      Mark(html.rect, { tone: Tone.muted }).attrs({
+      Mark(html.rect, { tone: tones().muted }).attrs({
         x: String(ORIGIN),
         y: String(index * ROW_HEIGHT),
         width: "100%",
@@ -241,7 +241,7 @@ export const BarChart = <Msg>({
   rows: readonly ChartRow[];
   title: LocalizedText;
   hover: Hover<Msg>;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const points = toPoints(rows);
   const ticks = pipe(
     ticksOf(PERCENT_SCALE),

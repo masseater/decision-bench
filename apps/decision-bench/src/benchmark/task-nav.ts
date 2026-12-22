@@ -1,13 +1,13 @@
-import type { LocalizedText } from "@r_masseater/plover";
 import { verbatim } from "@r_masseater/plover";
 import { Link, List, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { tasks } from "#/benchmark/ranking.ts";
 import { AppRoute, messages } from "#/config/index.ts";
 import type { AppRouteType } from "#/config/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const navLink = <Msg>({
   html,
@@ -19,7 +19,7 @@ const navLink = <Msg>({
   route: AppRouteType;
   target: AppRouteType;
   text: LocalizedText;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const path = AppRoute.print(target);
   const current = Option.liftPredicate(path, (shown) => shown === AppRoute.print(route));
   const link = Link(html, { href: path, quiet: true });
@@ -35,7 +35,9 @@ const navLink = <Msg>({
 export const TaskNav = <Msg>({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: AppRouteType }>): HtmlElement<Msg, "nav"> => {
+}: Readonly<{ html: Html.H<Msg>; route: AppRouteType }>): ReturnType<
+  Html.H<Msg>["nav"]["attr"]
+> => {
   const taskLinks = pipe(
     tasks,
     Arr.map(({ task, label }) =>

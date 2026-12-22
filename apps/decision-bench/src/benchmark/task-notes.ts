@@ -1,5 +1,4 @@
 import { formatNumber, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 import { Asterisk, ListChecks, Ruler, Tag } from "lucide";
 
@@ -11,6 +10,8 @@ import { summary } from "#/benchmark/summary.ts";
 import type { LabelStats } from "#/benchmark/summary.ts";
 import { messages } from "#/config/index.ts";
 import type { Note } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const splitNote = (): Note => ({
   icon: Asterisk,

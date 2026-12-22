@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
@@ -8,6 +7,8 @@ import type { TaskEntry } from "#/benchmark/ranking.ts";
 
 import type { ChartRow } from "./chart-row.ts";
 import { taskDetail } from "./model-detail.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export const skillRows = (entries: readonly TaskEntry[]): readonly ChartRow[] =>

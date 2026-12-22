@@ -7,7 +7,6 @@ import {
   Text,
   makeToggleGroup,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -48,7 +47,9 @@ const scopeToggle = <Msg>({
 export const ModelFilter = <Msg>({
   html,
   controls,
-}: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): HtmlElement<Msg, "search"> => {
+}: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): ReturnType<
+  Html.H<Msg>["search"]["attr"]
+> => {
   const placeholder = messages.text("filterPlaceholder");
   const input = Input(html, {
     label: placeholder,

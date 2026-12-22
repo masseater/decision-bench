@@ -1,4 +1,3 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import {
   Config,
   Effect,
@@ -9,6 +8,7 @@ import {
   String as Str,
   Order,
 } from "effect";
+import { Command } from "effect/cli";
 
 import { TaskIdSchema } from "#/bench-summary/index.ts";
 import type { TaskId } from "#/bench-summary/index.ts";
@@ -89,8 +89,12 @@ const orderRows = Effect.fn(function* orderRows(rows: readonly JnliRow[]) {
   );
 });
 
-export const runBuildJnli = (): void => {
-  Effect.gen(function* buildJnli() {
+/**
+ * @hime5 decision-bench.run-bench.build-jnli-command.build-jnli
+ * @internal
+ */
+export const buildJnli = Command.make("build-jnli", {}, () =>
+  Effect.gen(function* build() {
     const source = yield* Config.String("JNLI_VALID_JSON");
     const rows = yield* readJsonl(JnliRowSchema, source);
     const ordered = yield* orderRows(rows);
@@ -120,8 +124,5 @@ export const runBuildJnli = (): void => {
       opusMatchesHuman: matches.length / labeled.length,
       opusSampled: labeled.length,
     });
-  }).pipe(
-    Effect.scoped,
-    runMainWith({ serviceName: "decision-bench-build-jnli", services: benchLayer }),
-  );
-};
+  }).pipe(Effect.scoped),
+).pipe(Command.provide(benchLayer));

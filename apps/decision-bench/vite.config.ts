@@ -25,9 +25,9 @@ export default mergeConfig(
     },
     run: {
       tasks: {
-        "build:jnli": { command: "node bin/build-jnli.ts", cache: false },
-        "build:rules": { command: "node bin/build-rules.ts", cache: false },
-        bench: { command: "node bin/run-bench.ts", cache: false },
+        "build:jnli": { command: "node bin/bench.ts build-jnli", cache: false },
+        "build:rules": { command: "node bin/bench.ts build-rules", cache: false },
+        bench: { command: "node bin/bench.ts run", cache: false },
       },
     },
     test: { isolate: false },

@@ -1,6 +1,8 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Array as Arr, Order, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.sorting.direction */
 export const SORT_DIRECTION = {

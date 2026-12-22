@@ -1,8 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Plot, PlotArea, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement, PlotInset } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type PlotInset = Parameters<typeof PlotArea>[1]["inset"];
 
 /**
  * @hime5 decision-bench.plot-frame.inset
@@ -35,7 +38,7 @@ export const PlotFrame = <Msg>({
   label: LocalizedText;
   marks: View.Children<Msg, never>;
   overlay: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Plot(html.div, heightOf(size)).children(
     Text(PlotArea(html.svg, { inset }), { quiet: true })
       .attrs({ role: "img", "aria-label": label, width: "100%", height: "100%" })

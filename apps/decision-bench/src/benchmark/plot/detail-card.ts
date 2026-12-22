@@ -1,8 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Cluster, PlotNote, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement, PlotCorner } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type PlotCorner = Parameters<typeof PlotNote>[1];
 
 /**
  * @hime5 decision-bench.detail-card.detail-row
@@ -50,7 +53,9 @@ export const DetailCard = <Msg>({
   html,
   detail,
   side,
-}: Readonly<{ html: Html.H<Msg>; detail: Detail; side: CardSide }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; detail: Detail; side: CardSide }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> =>
   PlotNote(html.div, side).children(
     Text(html.p, { size: "sm", bold: true }).children(detail.title),
     ...pipe(

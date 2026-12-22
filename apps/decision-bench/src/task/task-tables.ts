@@ -1,4 +1,3 @@
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -23,7 +22,7 @@ export const TaskTables = <Msg>({
   task: TaskInfo;
   entries: readonly TaskEntry[];
   controls: PageControls<Msg>;
-}>): readonly HtmlElement<Msg, "div">[] =>
+}>): readonly ReturnType<Html.H<Msg>["div"]["attr"]>[] =>
   pipe(
     TABLES,
     Arr.map((table) => TaskEntryTable({ html, table, task, entries, controls })),

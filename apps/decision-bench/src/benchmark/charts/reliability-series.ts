@@ -1,5 +1,4 @@
 import { formatList, formatNumber, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
@@ -10,6 +9,8 @@ import { FULL_PERCENT } from "#/benchmark/plot/index.ts";
 import type { Detail, Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
 import { messages } from "#/config/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.reliability-series.point */
 export type ReliabilityPoint = Readonly<{

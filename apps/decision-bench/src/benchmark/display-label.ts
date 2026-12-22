@@ -1,9 +1,10 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 
 import { isSplitChoice } from "#/bench-summary/index.ts";
 
 import type { ModelResult, TaskResult } from "./summary.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.display-label.split-mark */
 export const SPLIT_MARK = "*";

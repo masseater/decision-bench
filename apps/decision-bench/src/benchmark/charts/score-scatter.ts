@@ -1,5 +1,4 @@
 import { Series, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -180,7 +179,7 @@ export const ScoreScatter = <Msg>({
   measureOf: (entry: TaskEntry) => number;
   axis: Axis;
   hover: Hover<Msg>;
-}>): HtmlElement<Msg, "figure"> => {
+}>): ReturnType<Html.H<Msg>["figure"]["attr"]> => {
   const title = axis.title();
   const plot = scatterPlot({ entries, axis, measureOf });
   const xTicks = ticksAlong({

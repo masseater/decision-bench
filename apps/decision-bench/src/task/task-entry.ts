@@ -1,5 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import type { verbatim } from "@r_masseater/plover";
 import type { Html } from "effect/ui/html";
 
 import { tintOf, displayText } from "#/benchmark/index.ts";
@@ -9,6 +8,8 @@ import { sortingOf } from "#/page-shell/index.ts";
 import type { PageControls } from "#/page-shell/index.ts";
 import { SortableTable } from "#/sort-table/index.ts";
 import type { TableColumn } from "#/sort-table/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 decision-bench.task-entry.task-table
@@ -37,7 +38,7 @@ export const TaskEntryTable = <Msg>({
   task: TaskInfo;
   entries: readonly TaskEntry[];
   controls: PageControls<Msg>;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   SortableTable({
     html,
     ...sortingOf({ controls, id: `${table.name}-${task.task}` }),

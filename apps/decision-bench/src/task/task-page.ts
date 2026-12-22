@@ -1,5 +1,4 @@
 import { Heading } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Option } from "effect";
 import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
@@ -33,7 +32,7 @@ export const TaskPage = <Msg>({
   html: Html.H<Msg>;
   info: TaskInfo;
   controls: PageControls<Msg>;
-}>): HtmlElement<Msg, "main"> => {
+}>): ReturnType<Html.H<Msg>["main"]["attr"]> => {
   const entries = visibleEntries({ task: info.task, view: controls.filter });
   const hovers = {
     skill: controls.hoverOf(`${info.task}-skill`),

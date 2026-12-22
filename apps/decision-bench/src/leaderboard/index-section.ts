@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { BarChart, tintOf, percent, usd } from "#/benchmark/index.ts";
@@ -39,7 +38,9 @@ const columns = (): readonly TableColumn<ModelResult>[] => [
 export const IndexSection = <Msg>({
   html,
   controls,
-}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): HtmlElement<Msg, "section"> => {
+}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> => {
   const models = visibleModels(controls.filter);
   const chart = BarChart({
     html,
