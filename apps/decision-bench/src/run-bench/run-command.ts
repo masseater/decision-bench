@@ -1,5 +1,5 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { DateTime, Effect, Number as Num, Schema, pipe, Array as Arr } from "effect";
+import { Command } from "effect/cli";
 
 import { LabelStatsSchema, SummarySchema } from "#/bench-summary/index.ts";
 import type { Summary, Support } from "#/bench-summary/index.ts";
@@ -177,7 +177,11 @@ const loadStats = Effect.fn(function* loadStats(task: (typeof TASKS)[number]) {
   return yield* Schema.decodeEffect(Schema.fromJsonString(LabelStatsSchema))(text);
 });
 
-export const runRun = (): void => {
+/**
+ * @hime5 decision-bench.run-bench.run-command.run-bench
+ * @internal
+ */
+export const runBench = Command.make("run", {}, () =>
   Effect.gen(function* runAll() {
     const tasks = yield* Effect.forEach(TASKS, (task) => loadTask(task), {
       concurrency: 1,
@@ -196,5 +200,5 @@ export const runRun = (): void => {
     };
     const summaryPath = yield* benchPath("src", "bench-summary", "summary.json");
     yield* writeJson(SummarySchema, summaryPath, summary);
-  }).pipe(Effect.scoped, runMainWith({ serviceName: "decision-bench-run", services: benchLayer }));
-};
+  }).pipe(Effect.scoped),
+).pipe(Command.provide(benchLayer));

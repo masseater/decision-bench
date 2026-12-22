@@ -1,9 +1,10 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Cluster, Icon, List, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 decision-bench.note-list.note
@@ -15,7 +16,9 @@ export type Note = Readonly<{ icon: IconNode; text: LocalizedText }>;
 export const NoteList = <Msg>({
   html,
   notes,
-}: Readonly<{ html: Html.H<Msg>; notes: readonly Note[] }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; notes: readonly Note[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
+> =>
   Text(List(html.ul, { gap: "xs" }), { size: "sm", quiet: true }).children(
     pipe(
       notes,

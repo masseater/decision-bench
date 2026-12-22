@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import type { PageHead } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import type { pages } from "@r_masseater/plover";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,6 +11,8 @@ import { TaskPage, taskOf } from "#/task/index.ts";
 
 import { controlsOf } from "./controls.ts";
 import type { AppMsg, AppState } from "./model.ts";
+
+type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
 
 /** @stability experimental */
 export const notFoundHead = (): PageHead => ({
@@ -42,7 +43,7 @@ export const pageOf = (
   html: Html.H<AppMsg>,
   model: AppState,
   route: AppRouteType,
-): HtmlElement<AppMsg, "main"> => {
+): ReturnType<Html.H<AppMsg>["main"]["attr"]> => {
   const controls = controlsOf(model, route);
   return AppRoute.match(route, {
     Leaderboard: () => LeaderboardPage({ html, controls }),

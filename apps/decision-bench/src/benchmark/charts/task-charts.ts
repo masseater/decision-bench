@@ -1,5 +1,4 @@
 import { Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { Hover } from "#/benchmark/plot/index.ts";
@@ -28,7 +27,7 @@ export const TaskCharts = <Msg>({
   html: Html.H<Msg>;
   entries: readonly TaskEntry[];
   hovers: ChartHovers<Msg>;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const title = skillTitle();
   const skill = BarChart({
     html,

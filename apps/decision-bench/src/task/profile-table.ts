@@ -1,4 +1,3 @@
-import type { LocalizedText } from "@r_masseater/plover";
 import { verbatim } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
@@ -8,6 +7,8 @@ import { messages } from "#/config/index.ts";
 import type { TableColumn } from "#/sort-table/index.ts";
 
 import type { TaskTable } from "./task-entry.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const missing = (): LocalizedText => verbatim("-");
 

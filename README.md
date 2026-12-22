@@ -2,7 +2,7 @@
 
 ![Decision Bench logo](.github/logo.svg)
 
-Decision Bench scores Japanese decision models on the same problems and ranks them, so that you can pick a model for Japanese judgments by numbers, and the leaderboard is published on [masseater.dev](https://masseater.dev). This repository holds the leaderboard page, the runner that measures the models and the summary file between them.
+Decision Bench scores Japanese decision models on the same problems and ranks them, so that you can pick a model for Japanese judgments by numbers, and the leaderboard is published on [masseater.dev](https://masseater.dev/decision-bench/). This repository holds the leaderboard page, the runner that measures the models and the summary file between them.
 
 ## Usage
 

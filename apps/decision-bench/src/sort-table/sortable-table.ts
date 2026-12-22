@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import {
   Button,
   Icon,
@@ -11,7 +11,6 @@ import {
   TableRow,
   TableRowHead,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide";
@@ -20,6 +19,8 @@ import type { ModelSeries } from "#/benchmark/index.ts";
 import { ModelName } from "#/benchmark/index.ts";
 import { LABEL_ID, directionOf, sortRows } from "#/sort-table/sorting.ts";
 import type { SortState, SortDirection, TableColumn } from "#/sort-table/sorting.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.sortable-table.aria-sort */
 const ARIA_SORT = { asc: "ascending", desc: "descending", none: "none" } as const;
@@ -52,7 +53,7 @@ const sortButton = <Msg>({
   text: LocalizedText;
   direction: SortDirection;
   onPress: Msg;
-}>): HtmlElement<Msg, "button"> =>
+}>): ReturnType<Html.H<Msg>["button"]["attr"]> =>
   Button(html, { variant: "ghost", size: "sm", onPress }).children(
     text,
     Icon(html, { node: ICONS[direction], size: "sm" }),
@@ -61,9 +62,8 @@ const sortButton = <Msg>({
 const columnHead = <Msg, Row>({
   options,
   column,
-}: Readonly<{ options: SortableTableOptions<Msg, Row>; column: TableColumn<Row> }>): HtmlElement<
-  Msg,
-  "th"
+}: Readonly<{ options: SortableTableOptions<Msg, Row>; column: TableColumn<Row> }>): ReturnType<
+  Html.H<Msg>["th"]["attr"]
 > => {
   const { html, sort, onSort } = options;
   const direction = directionOf({ sort, column: column.id });
@@ -74,7 +74,9 @@ const columnHead = <Msg, Row>({
     .children(button);
 };
 
-const headerRow = <Msg, Row>(options: SortableTableOptions<Msg, Row>): HtmlElement<Msg, "tr"> => {
+const headerRow = <Msg, Row>(
+  options: SortableTableOptions<Msg, Row>,
+): ReturnType<Html.H<Msg>["tr"]["attr"]> => {
   const { html, label, columns, sort, onSort } = options;
   const direction = directionOf({ sort, column: LABEL_ID });
   const button = sortButton({ html, text: label, direction, onPress: onSort(LABEL_ID) });
@@ -90,13 +92,16 @@ const cellOf = <Msg, Row>({
   html,
   column,
   row,
-}: Readonly<{ html: Html.H<Msg>; column: TableColumn<Row>; row: Row }>): HtmlElement<Msg, "td"> =>
-  TableCell(html, { numeric: true }).key(column.id).children(column.display(row));
+}: Readonly<{ html: Html.H<Msg>; column: TableColumn<Row>; row: Row }>): ReturnType<
+  Html.H<Msg>["td"]["attr"]
+> => TableCell(html, { numeric: true }).key(column.id).children(column.display(row));
 
 const bodyRow = <Msg, Row>({
   options,
   row,
-}: Readonly<{ options: SortableTableOptions<Msg, Row>; row: Row }>): HtmlElement<Msg, "tr"> => {
+}: Readonly<{ options: SortableTableOptions<Msg, Row>; row: Row }>): ReturnType<
+  Html.H<Msg>["tr"]["attr"]
+> => {
   const { html, columns } = options;
   const name = ModelName({ html, tint: options.tintOf(row), label: options.labelOf(row) });
   const cells = pipe(
@@ -111,7 +116,7 @@ const bodyRow = <Msg, Row>({
 /** @stability experimental */
 export const SortableTable = <Msg, Row>(
   options: SortableTableOptions<Msg, Row>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const { html, id, caption, rows, sort, columns, labelOf } = options;
   const captionId = `${id}-caption`;
   const bodyRows = pipe(

@@ -1,7 +1,6 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Button, List, Series as SeriesMark, Stack, Text } from "@r_masseater/plover/ui";
-import type { ButtonVariant, HtmlElement } from "@r_masseater/plover/ui";
+import type { ButtonLink } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -34,6 +33,10 @@ import {
   seriesOf,
 } from "./reliability-series.ts";
 import type { Emphasis, ReliabilityPoint, Series } from "./reliability-series.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ButtonVariant = NonNullable<Parameters<typeof ButtonLink>[1]["variant"]>;
 
 export type SeriesControls<Msg> = Readonly<{
   hidden: readonly string[];
@@ -206,7 +209,7 @@ const legendOf = <Msg>({
   html: Html.H<Msg>;
   all: readonly Series[];
   controls: SeriesControls<Msg>;
-}>): HtmlElement<Msg, "ul"> => {
+}>): ReturnType<Html.H<Msg>["ul"]["attr"]> => {
   const items = pipe(
     all,
     Arr.map((series) => {
@@ -239,7 +242,7 @@ export const ReliabilityChart = <Msg>({
   entries: readonly TaskEntry[];
   title: LocalizedText;
   controls: SeriesControls<Msg>;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const all = seriesOf(entries);
   const visible = pipe(
     all,

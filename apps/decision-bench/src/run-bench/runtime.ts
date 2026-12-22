@@ -1,5 +1,5 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
-import { sqliteStore } from "@r_masseater/node-repo/sqlite-store";
+import { localStore } from "@r_masseater/node-repo/local-state";
 import {
   Context,
   Duration,
@@ -88,7 +88,7 @@ const makeStore = Effect.gen(function* makeStore() {
   const makePersistedCache = Effect.fn(function* makePersistedCache<
     Codec extends Schema.Codec<unknown, unknown>,
   >(storeId: string, success: Codec, keep: (value: Codec["Type"]) => boolean) {
-    const store = sqliteStore({ file: benchPath("cache", "bench.db") });
+    const store = localStore({ in: benchPath("cache"), name: "bench" });
     const persistence = yield* Layer.build(Persistence.layerKvs.pipe(Layer.provide(store)));
     const Call = Persistable.Class<{
       payload: { key: string; compute: Effect.Effect<Codec["Type"]> };

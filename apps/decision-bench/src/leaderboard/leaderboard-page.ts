@@ -1,5 +1,4 @@
-import { Heading, Link, Stack, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Heading, Link, Stack, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { FlaskConical, Tag } from "lucide";
@@ -19,7 +18,7 @@ const notes = (): readonly Note[] => [
   { icon: FlaskConical, text: messages.text("studyNote") },
 ];
 
-const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
+const taskLinks = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Section({
     html,
     id: "tasks",
@@ -31,7 +30,7 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
         return Stack(html.article, { gap: "sm" })
           .key(info.task)
           .children(
-            Link(html, { href, tone: Tone.primary }).children(taskTitle(info)),
+            Link(html, { href, tone: tones().primary }).children(taskTitle(info)),
             NoteList({ html, notes: notesOf(info) }),
           );
       }),
@@ -42,7 +41,9 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
 export const LeaderboardPage = <Msg>({
   html,
   controls,
-}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): HtmlElement<Msg, "main"> =>
+}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): ReturnType<
+  Html.H<Msg>["main"]["attr"]
+> =>
   PageShell({
     html,
     controls,

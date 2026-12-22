@@ -1,6 +1,5 @@
 import { formatNumber } from "@r_masseater/plover";
 import { Cluster, Grid, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -13,7 +12,9 @@ import type { TaskEntry } from "#/benchmark/ranking.ts";
 export const ModelKey = <Msg>({
   html,
   entries,
-}: Readonly<{ html: Html.H<Msg>; entries: readonly TaskEntry[] }>): HtmlElement<Msg, "ol"> =>
+}: Readonly<{ html: Html.H<Msg>; entries: readonly TaskEntry[] }>): ReturnType<
+  Html.H<Msg>["ol"]["attr"]
+> =>
   Text(Grid(html.ol, { gap: "xs", min: "xs" }), { size: "xs", quiet: true })
     .attr("role", "list")
     .children(

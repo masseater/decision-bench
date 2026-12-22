@@ -1,5 +1,5 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Effect, Number as Num, Schema, Array as Arr, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { TaskIdSchema } from "#/bench-summary/index.ts";
 import type { TaskId } from "#/bench-summary/index.ts";
@@ -270,8 +270,12 @@ const labelDraft = Effect.fn(function* labelDraft(
   return { item, costUsd };
 });
 
-export const runBuildRules = (): void => {
-  Effect.gen(function* buildRules() {
+/**
+ * @hime5 decision-bench.run-bench.build-rules-command.build-rules
+ * @internal
+ */
+export const buildRules = Command.make("build-rules", {}, () =>
+  Effect.gen(function* build() {
     const generated = yield* Effect.forEach(RULE_THEMES, generateTheme, {
       concurrency: CONCURRENCY,
     });
@@ -294,8 +298,5 @@ export const runBuildRules = (): void => {
       Arr.map(({ costUsd }) => costUsd),
     );
     yield* writeLabeled(TASK, items, { opusCostUsd: Num.sumAll(costs) });
-  }).pipe(
-    Effect.scoped,
-    runMainWith({ serviceName: "decision-bench-build-rules", services: benchLayer }),
-  );
-};
+  }).pipe(Effect.scoped),
+).pipe(Command.provide(benchLayer));

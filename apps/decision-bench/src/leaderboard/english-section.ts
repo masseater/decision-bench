@@ -1,7 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Icon, Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Icon, Link, Text, tones } from "@r_masseater/plover/ui";
 import { String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { CircleAlert, ExternalLink, FlaskConical, Languages, Server, Sigma } from "lucide";
@@ -15,6 +13,11 @@ import { SortableTable } from "#/sort-table/index.ts";
 import type { TableColumn } from "#/sort-table/index.ts";
 import { NoteList, Section } from "#/ui/index.ts";
 import type { Note } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+/** @hime5 decision-bench.english-section.link-tone */
+const LINK_TONE = tones().primary;
 
 /** @hime5 decision-bench.english-section.commit-start */
 const COMMIT_START = 0;
@@ -89,7 +92,9 @@ const columns = (): readonly TableColumn<EnglishRow>[] => [
 export const EnglishSection = <Msg>({
   html,
   controls,
-}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): HtmlElement<Msg, "section"> =>
+}: Readonly<{ html: Html.H<Msg>; controls: PageControls<Msg> }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> =>
   Section({
     html,
     id: "english",
@@ -110,7 +115,7 @@ export const EnglishSection = <Msg>({
       Text(
         Link(html, {
           href: `${englishSource.url}/tree/${englishSource.commit}`,
-          tone: Tone.primary,
+          tone: LINK_TONE,
         }),
         { size: "sm" },
       ).children(Icon(html, { node: ExternalLink }), sourceLabel()),

@@ -1,9 +1,11 @@
 import { formatNumber } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 
 import { PERCENT, PERCENT_DIGITS } from "#/bench-summary/index.ts";
 import type { Interval } from "#/bench-summary/index.ts";
 import { messages } from "#/config/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 decision-bench.format.score-digits */
 const SCORE_DIGITS = 3;
