@@ -87,8 +87,6 @@ overrides:
 allowBuilds:
   "@r_masseater/vite-plus-adopt": true
   "@openrouter/sdk": false
-  esbuild: true
-  protobufjs: false
   workerd: true
 permissions:
   "@r_masseater/cloudflare-site":
@@ -96,6 +94,8 @@ permissions:
   "@r_masseater/msch":
     skills: true
   "@r_masseater/node-repo":
+    skills: true
+  "@r_masseater/og-card":
     skills: true
   "@r_masseater/plover":
     skills: true
