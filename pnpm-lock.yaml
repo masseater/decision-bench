@@ -199,8 +199,8 @@ catalogs:
       specifier: 4.2.2
       version: 4.2.2
     '@openrouter/sdk':
-      specifier: 1.5.262
-      version: 1.5.262
+      specifier: 1.5.266
+      version: 1.5.266
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -208,8 +208,8 @@ catalogs:
       specifier: 0.303.0
       version: 0.303.0
     '@r_masseater/cloudflare-site':
-      specifier: 0.3.4
-      version: 0.3.4
+      specifier: 0.3.5
+      version: 0.3.5
     '@r_masseater/msch':
       specifier: 0.201.1
       version: 0.201.1
@@ -220,8 +220,8 @@ catalogs:
       specifier: 0.3.2
       version: 0.3.2
     '@r_masseater/plover':
-      specifier: 0.5.4
-      version: 0.5.4
+      specifier: 0.5.5
+      version: 0.5.5
     '@r_masseater/quinvaro':
       specifier: 0.5.0
       version: 0.5.0
@@ -370,7 +370,7 @@ importers:
     dependencies:
       '@r_masseater/plover':
         specifier: 'catalog:'
-        version: 0.5.4(77e6fabcd75b12509927516cdd787b0b)
+        version: 0.5.5(77e6fabcd75b12509927516cdd787b0b)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.20.1(921fb22f3d918e01bca0e7127d655f11)
@@ -413,7 +413,7 @@ importers:
         version: 0.79.0
       '@openrouter/sdk':
         specifier: 'catalog:'
-        version: 1.5.262
+        version: 1.5.266
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0
@@ -422,7 +422,7 @@ importers:
         version: 0.303.0(@opentelemetry/api@1.10.0)
       '@r_masseater/cloudflare-site':
         specifier: 'catalog:'
-        version: 0.3.4(fb3321d019003decb911155370b7f6d3)
+        version: 0.3.5(04978bcf180a3265d65c969d6c99f821)
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.20.0(@effect/platform-node-shared@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.0(@r_masseater/glossary@0.2.1)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.19))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
@@ -1612,8 +1612,8 @@ packages:
     resolution: {integrity: sha512-fDvd0c/hc1EG7bKmKlCYSjnLnZCONg5m425oR/suBOs/jVCpoKj3K2sCdCCw6VNJkWM6bnlPFZ9xfNB+5yLn2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@openrouter/sdk@1.5.262':
-    resolution: {integrity: sha512-HRi8WWaQArCDWwwR1JA6JaHeOYQry1jcZgsbGbs3La6Ly6kS+HzRQjaFTGOhnnZI2yFLj7UD3FKfF6hDLi/XOg==}
+  '@openrouter/sdk@1.5.266':
+    resolution: {integrity: sha512-3McIReAhT9eBdUDZXknHCf15FFqvWYtpp6IqWb/bsVDTxR0Hq410QuYdNNZsWsmQBbxqFyiP1yU3V+B3nAYtHA==}
 
   '@opentelemetry/api@1.10.0':
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
@@ -2481,15 +2481,15 @@ packages:
       '@r_masseater/quinvaro':
         optional: true
 
-  '@r_masseater/cloudflare-site@0.3.4':
-    resolution: {integrity: sha512-7q1ydvcOi9Qfb89gLtAHQtUOzknZ1j+RFjYqqSxYPAHzLoSNyOFPl30rR96dHSSrXAKA30UxyYSKWYzOgrM9BQ==}
+  '@r_masseater/cloudflare-site@0.3.5':
+    resolution: {integrity: sha512-q4qW/IIDO7fxCCqxA9w7jzOp15mKRkAwf2FnaW9oFwN4mN/b6Lk3U1LO4rDRMU5O+sBQLBoMMGGZM8N9N4IBhg==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@alchemy.run/cloudflare': ^2.0.0-beta.88
       '@alchemy.run/cloudflare-runtime': ^2.0.0-beta.88
       '@distilled.cloud/cloudflare': '>=1.0.0-rc.23 <1.0.0-rc.24'
       '@r_masseater/og-card': 0.3.2
-      '@r_masseater/plover': 0.5.4
+      '@r_masseater/plover': 0.5.5
       '@r_masseater/workers-otel': 0.20.1
       '@resvg/resvg-js': ^2.6.2
       alchemy: ^2.0.0-beta.88
@@ -2794,8 +2794,8 @@ packages:
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs5'
 
-  '@r_masseater/plover@0.5.4':
-    resolution: {integrity: sha512-Onk7PpOtZDxrcaME8yvYV0PLA4RnLOgB8NKuM9y9nZ71sv0lvb1N+bjH3q5pGTJcO17owQdn4UKIIVVVd/GW/g==}
+  '@r_masseater/plover@0.5.5':
+    resolution: {integrity: sha512-oIS/fgm8X0UMyCowOcs3URz2k90YENx905Xc44BCAKPtd44Of6mPBqIRdKp9CGmqJNpQ+4N5rpPDR7kkgupC4w==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@alchemy.run/cloudflare': ^2.0.0-beta.88
@@ -8384,7 +8384,7 @@ snapshots:
     dependencies:
       which: 7.0.0
 
-  '@openrouter/sdk@1.5.262':
+  '@openrouter/sdk@1.5.266':
     dependencies:
       zod: 4.6.7
 
@@ -9229,7 +9229,7 @@ snapshots:
       - '@pnpm/workspace.workspace-manifest-writer'
       - string-width
 
-  '@r_masseater/cloudflare-site@0.3.4(fb3321d019003decb911155370b7f6d3)':
+  '@r_masseater/cloudflare-site@0.3.5(04978bcf180a3265d65c969d6c99f821)':
     dependencies:
       '@alchemy.run/cloudflare': 2.0.0-beta.88(patch_hash=e5e4b8108d93de029993d418899377958c0b2820dfc1b4a209ec7067cadadbcb)(@cloudflare/workers-types@5.20261217.1)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(alchemy@2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(ws@8.23.4))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
       '@distilled.cloud/cloudflare': 1.0.0-rc.23(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
@@ -9238,7 +9238,7 @@ snapshots:
     optionalDependencies:
       '@alchemy.run/cloudflare-runtime': 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(rolldown@1.2.16)
       '@r_masseater/og-card': 0.3.2(@resvg/resvg-js@2.6.2)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(react@19.3.1)(satori@0.67.1)
-      '@r_masseater/plover': 0.5.4(77e6fabcd75b12509927516cdd787b0b)
+      '@r_masseater/plover': 0.5.5(77e6fabcd75b12509927516cdd787b0b)
       '@r_masseater/workers-otel': 0.20.1(921fb22f3d918e01bca0e7127d655f11)
       '@resvg/resvg-js': 2.6.2
       react: 19.3.1
@@ -9536,7 +9536,7 @@ snapshots:
       effect: 4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
       tsrs: 7.1.0
 
-  '@r_masseater/plover@0.5.4(77e6fabcd75b12509927516cdd787b0b)':
+  '@r_masseater/plover@0.5.5(77e6fabcd75b12509927516cdd787b0b)':
     dependencies:
       '@alchemy.run/cloudflare': 2.0.0-beta.88(patch_hash=e5e4b8108d93de029993d418899377958c0b2820dfc1b4a209ec7067cadadbcb)(@cloudflare/workers-types@5.20261217.1)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(alchemy@2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(ws@8.23.4))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
       '@alchemy.run/cloudflare-runtime': 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.4.0(@opentelemetry/api@1.10.0)))(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(rolldown@1.2.16)
