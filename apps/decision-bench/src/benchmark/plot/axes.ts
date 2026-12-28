@@ -65,27 +65,24 @@ export const horizontalGrid = <Msg>({
 const tickText = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGTextElement, "text"> =>
   Text(html.svgText, { quiet: true }).attrs({ "font-size": AXIS_FONT });
 
-/** @hime5 decision-bench.axes.tick-side */
-export type TickSide = "bottom" | "left";
-
 /** @hime5 decision-bench.axes.tick-placement */
-const TICK_PLACEMENT: Readonly<
-  Record<TickSide, (position: number) => Readonly<Record<string, string>>>
-> = {
-  bottom: (position) => ({
+const TICK_PLACEMENT = {
+  bottom: (position: number) => ({
     x: percentOf(position),
     y: FULL,
     dy: TICK_GAP,
     "text-anchor": "middle",
   }),
-  left: (position) => ({
+  left: (position: number) => ({
     x: START,
     dx: SIDE_GAP,
     y: percentOf(position),
     "text-anchor": "end",
     "dominant-baseline": "central",
   }),
-};
+} as const;
+
+type TickSide = keyof typeof TICK_PLACEMENT;
 
 /** @stability experimental */
 export const axisTicks = <Msg>({
