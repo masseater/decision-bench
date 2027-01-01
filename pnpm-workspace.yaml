@@ -11,7 +11,7 @@ catalogMode: prefer
 
 catalog:
   "@anthropic-ai/claude-agent-sdk": 0.3.358
-  "@cloudflare/workers-types": 5.20261223.1
+  "@cloudflare/workers-types": 5.20261225.1
   "@effect/platform-node": 4.2.3
   "@effect/platform-node-shared": 4.2.3
   "@effect/sql-sqlite-node": 4.2.3
@@ -38,7 +38,7 @@ catalog:
   ml-confusion-matrix: 2.0.0
   parse5: 8.1.1
   playwright-core: 1.66.1
-  satori: 0.67.1
+  satori: 0.67.2
   seedrandom: 3.0.5
   simple-statistics: 8.0.1
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
@@ -57,7 +57,7 @@ catalogs:
     typescript: 7.1.2
     vite-plus: 1.12.0
 overrides:
-  workerd: 1.20261223.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  workerd: 1.20261225.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   glob@>=9.2.0 <15.0.14: ^15.0.14 # exit: unused
