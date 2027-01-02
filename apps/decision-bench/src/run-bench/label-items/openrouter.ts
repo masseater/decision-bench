@@ -207,7 +207,15 @@ const questionsOf = (item: Readonly<Item>, via: ChoiceVia): Questions => {
   return toQuestions(item);
 };
 
-const cacheKey = (model: string, item: Readonly<Item>, via: ChoiceVia): unknown => {
+/** @hime5 decision-bench.run-bench.label-items.openrouter.cache-key */
+type CacheKey = Readonly<{
+  model: string;
+  request: ReturnType<typeof toRequest>;
+  via?: ChoiceVia;
+  readout?: typeof READOUT;
+}>;
+
+const cacheKey = (model: string, item: Readonly<Item>, via: ChoiceVia): CacheKey => {
   if (item.type === "choice" && isSplitChoice({ format: item.type, choiceVia: via })) {
     return { model, request: toRequest(item), via, readout: READOUT };
   }

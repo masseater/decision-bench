@@ -4,23 +4,23 @@ import type { Item, Outcome } from "#/run-bench/item/index.ts";
 
 import { metric, usage } from "./score.ts";
 
-/** @hime5 decision-bench.run-bench.score.test.none */
-const NONE = 0;
+/** @hime5 decision-bench.run-bench.score.test.lowest */
+const LOWEST = 0;
 
-/** @hime5 decision-bench.run-bench.score.test.one */
-const ONE = 1;
+/** @hime5 decision-bench.run-bench.score.test.highest */
+const HIGHEST = 1;
 
 /** @hime5 decision-bench.run-bench.score.test.option-count */
 const OPTION_COUNT = 3;
 
-/** @hime5 decision-bench.run-bench.score.test.third */
-const THIRD = ONE / OPTION_COUNT;
+/** @hime5 decision-bench.run-bench.score.test.chance */
+const CHANCE = HIGHEST / OPTION_COUNT;
 
-/** @hime5 decision-bench.run-bench.score.test.two */
-const TWO = 2;
+/** @hime5 decision-bench.run-bench.score.test.answered */
+const ANSWERED = 2;
 
 /** @hime5 decision-bench.run-bench.score.test.two-thirds */
-const TWO_THIRDS = TWO / OPTION_COUNT;
+const TWO_THIRDS = ANSWERED / OPTION_COUNT;
 
 /** @hime5 decision-bench.run-bench.score.test.macro-f1 */
 const MACRO_F1 = TWO_THIRDS / OPTION_COUNT;
@@ -28,8 +28,8 @@ const MACRO_F1 = TWO_THIRDS / OPTION_COUNT;
 /** @hime5 decision-bench.run-bench.score.test.brier */
 const BRIER = 0.02;
 
-/** @hime5 decision-bench.run-bench.score.test.half */
-const HALF = 0.5;
+/** @hime5 decision-bench.run-bench.score.test.raw-accuracy */
+const RAW_ACCURACY = 0.5;
 
 /** @hime5 decision-bench.run-bench.score.test.high */
 const HIGH = 0.9;
@@ -57,7 +57,7 @@ const base = {
   text: "state",
   criteria: "question",
   gold_source: "llm",
-  agreement: ONE,
+  agreement: HIGHEST,
   source: "test",
   license: "CC BY-SA 4.0",
   split: "test",
@@ -105,10 +105,10 @@ describe("metric", () => {
     ]);
 
     expect(result.raw).toBeCloseTo(MACRO_F1);
-    expect(result.accuracy).toBeCloseTo(THIRD);
-    expect(result.chance).toBeCloseTo(THIRD);
-    expect(result.skill).toBe(NONE);
-    expect(result.failed).toBe(ONE);
+    expect(result.accuracy).toBeCloseTo(CHANCE);
+    expect(result.chance).toBeCloseTo(CHANCE);
+    expect(result.skill).toBe(LOWEST);
+    expect(result.failed).toBe(OPTION_COUNT - ANSWERED);
     expect(result.coverage).toBeCloseTo(TWO_THIRDS);
   });
 
@@ -123,7 +123,7 @@ describe("metric", () => {
 
     expect(result.calibration.ece).toBeCloseTo(LOW);
     expect(result.calibration.brier).toBeCloseTo(BRIER);
-    expect(result.calibration.forecasts).toBe(TWO);
+    expect(result.calibration.forecasts).toBe(ANSWERED);
   });
 });
 
@@ -136,8 +136,8 @@ describe("metric, continued", () => {
       { item: noul("d", false), outcome: probability(MID) },
     ]);
 
-    expect(result.raw).toBeCloseTo(HALF);
-    expect(result.skill).toBe(NONE);
+    expect(result.raw).toBeCloseTo(RAW_ACCURACY);
+    expect(result.skill).toBe(LOWEST);
   });
 
   it("gives full skill to a perfect noul model", () => {
@@ -146,7 +146,7 @@ describe("metric, continued", () => {
       { item: noul("b", false), outcome: probability(LOW) },
     ]);
 
-    expect(result.skill).toBe(ONE);
+    expect(result.skill).toBe(HIGHEST);
   });
 });
 
@@ -174,7 +174,11 @@ describe("pair accuracy", () => {
       { item: noul("rules-0-1b", false), outcome: probability(HIGH) },
     ]);
 
-    expect(result.pairs).toMatchObject({ status: "measured", accuracy: HALF, count: TWO });
+    expect(result.pairs).toMatchObject({
+      status: "measured",
+      accuracy: RAW_ACCURACY,
+      count: ANSWERED,
+    });
   });
 
   it("brackets the skill with a bootstrap interval", () => {

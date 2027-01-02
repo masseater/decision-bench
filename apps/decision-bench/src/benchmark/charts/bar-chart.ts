@@ -4,8 +4,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { pointsOf, toPercentPoints } from "#/benchmark/format.ts";
-import type { ModelSeries } from "#/benchmark/model-color.ts";
+import { pointsOf } from "#/benchmark/format.ts";
 import {
   AXIS_FONT,
   DetailCard,
@@ -23,9 +22,11 @@ import {
   ticksOf,
   verticalGrid,
 } from "#/benchmark/plot/index.ts";
-import type { Detail, Hover } from "#/benchmark/plot/index.ts";
+import type { Hover } from "#/benchmark/plot/index.ts";
 import { messages } from "#/config/index.ts";
 
+import { toPoints } from "./bar-point.ts";
+import type { BarPoint } from "./bar-point.ts";
 import type { ChartRow } from "./chart-row.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
@@ -45,8 +46,8 @@ const AXIS_HEIGHT = 32;
 /** @hime5 decision-bench.bar-chart.bar-size */
 const BAR_SIZE = 14;
 
-/** @hime5 decision-bench.bar-chart.half */
-const HALF = 2;
+/** @hime5 decision-bench.bar-chart.halves */
+const HALVES = 2;
 
 /** @hime5 decision-bench.bar-chart.label-gap */
 const LABEL_GAP = "-8";
@@ -66,50 +67,6 @@ const NEXT_ROW = 1;
 /** @hime5 decision-bench.bar-chart.inset */
 const INSET = { top: ORIGIN, right: VALUE_WIDTH, bottom: AXIS_HEIGHT, left: LABEL_WIDTH } as const;
 
-/** @hime5 decision-bench.bar-chart.interval */
-type Interval = Readonly<{ lower: number; upper: number }>;
-
-/** @hime5 decision-bench.bar-chart.bar-point */
-type BarPoint = Readonly<{
-  key: string;
-  label: string;
-  tint: ModelSeries;
-  value: number;
-  detail: Detail;
-  interval: Option.Option<Interval>;
-}>;
-
-const toPoint = (row: ChartRow): readonly BarPoint[] => {
-  if (row.status === "unsupported") {
-    return [];
-  }
-  const base = {
-    key: row.key,
-    label: row.label,
-    tint: row.tint,
-    value: toPercentPoints(row.ratio),
-    detail: row.detail,
-  };
-  if (row.status === "point") {
-    return [{ ...base, interval: Option.none() }];
-  }
-  return [
-    {
-      ...base,
-      interval: Option.some({
-        lower: toPercentPoints(row.interval.lower),
-        upper: toPercentPoints(row.interval.upper),
-      }),
-    },
-  ];
-};
-
-const toPoints = (rows: readonly ChartRow[]): readonly BarPoint[] =>
-  pipe(
-    rows,
-    Arr.flatMap((row) => toPoint(row)),
-  );
-
 const describe = ({
   points,
   title,
@@ -125,16 +82,17 @@ const describe = ({
 
 const position = across(PERCENT_SCALE);
 
-const centerOf = (index: number): number => index * ROW_HEIGHT + ROW_HEIGHT / HALF;
+const centerOf = (index: number): number => index * ROW_HEIGHT + ROW_HEIGHT / HALVES;
 
 const whisker = <Msg>({
   html,
   center,
   interval,
-}: Readonly<{ html: Html.H<Msg>; center: number; interval: Interval }>): View.Children<
-  Msg,
-  never
-> => {
+}: Readonly<{
+  html: Html.H<Msg>;
+  center: number;
+  interval: Option.Option.Value<BarPoint["interval"]>;
+}>): View.Children<Msg, never> => {
   const lower = percentOf(position(interval.lower));
   const upper = percentOf(position(interval.upper));
   const line = html.line.attrs({ stroke: REFERENCE_COLOR });
@@ -190,7 +148,7 @@ const row = <Msg>({
       }),
       Series(html.rect, { series: point.tint }).attrs({
         x: String(ORIGIN),
-        y: String(center - BAR_SIZE / HALF),
+        y: String(center - BAR_SIZE / HALVES),
         width,
         height: String(BAR_SIZE),
         rx: MARK_RADIUS,

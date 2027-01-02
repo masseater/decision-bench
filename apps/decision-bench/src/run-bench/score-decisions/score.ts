@@ -18,7 +18,7 @@ import type {
 } from "#/run-bench/item/index.ts";
 
 import { calibrationOf } from "./calibration.ts";
-import { FULL, NONE, balancedAccuracy, macroF1, macroF1Chance, mean } from "./classification.ts";
+import { FULL, LOWEST, balancedAccuracy, macroF1, macroF1Chance, mean } from "./classification.ts";
 
 /** @hime5 decision-bench.run-bench.score.noul-options */
 const NOUL_OPTIONS = 2;
@@ -43,7 +43,7 @@ const noulCredit = (item: NoulItem, decision: Decision): number =>
 
 const scoreCredit = (item: ScoreItem, decision: Decision): number => {
   if (decision.type !== "score") {
-    return NONE;
+    return LOWEST;
   }
   return FULL - Math.abs(decision.score - item.gold) / (item.options.length - LAST_OFFSET);
 };
@@ -60,7 +60,7 @@ const decisionCredit = (item: Readonly<Item>, decision: Decision): number => {
 
 const credit = ({ item, outcome }: Readonly<Scored>): number => {
   if (outcome.status === "failed") {
-    return NONE;
+    return LOWEST;
   }
   return decisionCredit(item, outcome.decision);
 };
@@ -113,9 +113,9 @@ const rawScore = (rows: readonly Scored[]): Readonly<{ raw: number; chance: numb
 
 const skillOf = (raw: number, chance: number): number => {
   if (chance >= FULL) {
-    return NONE;
+    return LOWEST;
   }
-  return Num.clamp((raw - chance) / (FULL - chance), { minimum: NONE, maximum: FULL });
+  return Num.clamp((raw - chance) / (FULL - chance), { minimum: LOWEST, maximum: FULL });
 };
 
 /** @hime5 decision-bench.run-bench.score.pair-member */
@@ -127,7 +127,8 @@ const PAIR_SIZE = 2;
 /** @hime5 decision-bench.run-bench.score.side-length */
 const SIDE_LENGTH = 1;
 
-const pairOf = ({ item }: Readonly<Scored>): string => pipe(item.id, Str.slice(NONE, -SIDE_LENGTH));
+const pairOf = ({ item }: Readonly<Scored>): string =>
+  pipe(item.id, Str.slice(LOWEST, -SIDE_LENGTH));
 
 /** @hime5 decision-bench.run-bench.score.resamples */
 const RESAMPLES = 1000;
@@ -155,8 +156,8 @@ const clusterKey = (row: Readonly<Scored>): string => {
 };
 
 const intervalOf = (values: readonly number[]): Interval => {
-  if (values.length === NONE) {
-    return { lower: NONE, upper: NONE };
+  if (values.length === LOWEST) {
+    return { lower: LOWEST, upper: LOWEST };
   }
   return { lower: quantile([...values], LOWER), upper: quantile([...values], UPPER) };
 };
@@ -201,7 +202,7 @@ const pairAccuracyOf = (
     clusters,
     Arr.filter((cluster) => cluster.length === PAIR_SIZE),
   ).length;
-  if (count === NONE) {
+  if (count === LOWEST) {
     return { status: "unavailable" };
   }
   return {
@@ -253,7 +254,7 @@ const costOf = (outcome: Readonly<Outcome>): number => {
   if (outcome.status === "answered") {
     return outcome.costUsd;
   }
-  return NONE;
+  return LOWEST;
 };
 
 declare module "node:perf_hooks" {

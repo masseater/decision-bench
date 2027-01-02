@@ -8,7 +8,7 @@ export const TaskIdSchema = Schema.Enum({
 } as const);
 
 /** @hime5 decision-bench.bench-summary.summary.task-format-schema */
-const TaskFormatSchema = Schema.Enum({
+export const TaskFormatSchema = Schema.Enum({
   choice: "choice",
   noul: "noul",
   score: "score",

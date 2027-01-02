@@ -44,15 +44,15 @@ const MARKER = 6;
 /** @hime5 decision-bench.label-placement.whisker */
 const WHISKER = 4;
 
-/** @hime5 decision-bench.label-placement.half */
-const HALF = 2;
+/** @hime5 decision-bench.label-placement.halves */
+const HALVES = 2;
 
 /** @hime5 decision-bench.label-placement.candidates */
 const CANDIDATES: readonly LabelSpot[] = pipe(
   RINGS,
   Arr.flatMap(({ ring, radius }) =>
     Array.from({ length: SLOTS }, (_slot, slot) => {
-      const angle = (slot / SLOTS) * Math.PI * HALF;
+      const angle = (slot / SLOTS) * Math.PI * HALVES;
       return {
         dx: Math.round(Math.cos(angle) * radius),
         dy: Math.round(-Math.sin(angle) * radius),
@@ -71,10 +71,10 @@ const obstaclesOf = ({ across, down, whiskerTop, whiskerBottom }: Anchor): reado
 ];
 
 const labelBox = (anchor: Anchor, { dx, dy }: LabelSpot): Box => ({
-  left: anchor.across + dx - LABEL_WIDTH / HALF,
-  right: anchor.across + dx + LABEL_WIDTH / HALF,
-  top: anchor.down + dy - LABEL_HEIGHT / HALF,
-  bottom: anchor.down + dy + LABEL_HEIGHT / HALF,
+  left: anchor.across + dx - LABEL_WIDTH / HALVES,
+  right: anchor.across + dx + LABEL_WIDTH / HALVES,
+  top: anchor.down + dy - LABEL_HEIGHT / HALVES,
+  bottom: anchor.down + dy + LABEL_HEIGHT / HALVES,
 });
 
 const overlaps = (one: Box, other: Box): boolean =>

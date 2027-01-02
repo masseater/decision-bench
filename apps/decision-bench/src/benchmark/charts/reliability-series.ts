@@ -2,13 +2,15 @@ import { formatList, formatNumber, verbatim } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
-import { pointsOf, pointsPercent, toPercentPoints } from "#/benchmark/format.ts";
+import { pointsOf, pointsPercent } from "#/benchmark/format.ts";
 import type { ModelSeries } from "#/benchmark/model-color.ts";
 import { tintOf } from "#/benchmark/model-color.ts";
 import { FULL_PERCENT } from "#/benchmark/plot/index.ts";
 import type { Detail, Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
 import { messages } from "#/config/index.ts";
+
+import { toPercentPoints } from "./percent-points.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 

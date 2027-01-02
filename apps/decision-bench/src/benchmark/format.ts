@@ -36,8 +36,6 @@ export const pointsPercent = (points: number): LocalizedText => percentSign(poin
 export const gap = (ratio: number): LocalizedText =>
   formatNumber(ratio * PERCENT, { signDisplay: "exceptZero", ...fixed(PERCENT_DIGITS) });
 
-export const toPercentPoints = (ratio: number): number => ratio * PERCENT;
-
 /** @stability experimental */
 export const usd = (value: number): LocalizedText =>
   formatNumber(value, { style: "currency", currency: "USD", ...fixed(COST_DIGITS) });

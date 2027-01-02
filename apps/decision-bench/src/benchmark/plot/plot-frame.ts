@@ -7,12 +7,6 @@ type LocalizedText = ReturnType<typeof verbatim>;
 
 type PlotInset = Parameters<typeof PlotArea>[1]["inset"];
 
-/**
- * @hime5 decision-bench.plot-frame.inset
- * @stability experimental
- */
-export type Inset = PlotInset;
-
 /** @hime5 decision-bench.plot-frame.plot-size */
 export type PlotSize = Readonly<{ kind: "video" } | { kind: "rows"; height: number }>;
 
@@ -33,7 +27,7 @@ export const PlotFrame = <Msg>({
   overlay,
 }: Readonly<{
   html: Html.H<Msg>;
-  inset: Inset;
+  inset: PlotInset;
   size: PlotSize;
   label: LocalizedText;
   marks: View.Children<Msg, never>;

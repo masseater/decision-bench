@@ -18,8 +18,8 @@ import type { ModelView, ScopeValue } from "#/filter-models/view.ts";
 
 const ScopeToggle = makeToggleGroup({ value: Scope });
 
-/** @hime5 decision-bench.model-filter.items */
-const ITEMS = [{ value: Scope.enums.top }, { value: Scope.enums.all }] as const;
+/** @hime5 decision-bench.model-filter.scope-choices */
+const SCOPE_CHOICES = [{ value: Scope.enums.top }, { value: Scope.enums.all }] as const;
 
 export type FilterControls<Msg> = ModelView &
   Readonly<{ onQuery: (query: string) => Msg; onScope: (scope: ScopeValue) => Msg }>;
@@ -29,7 +29,7 @@ const scopeToggle = <Msg>({
   controls,
 }: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): View.Child<Msg> =>
   ScopeToggle(html, {
-    props: { value: [controls.scope], items: ITEMS },
+    props: { value: [controls.scope], items: SCOPE_CHOICES },
     onEmit: ({ value }) =>
       pipe(Arr.head(value), Option.map(controls.onScope), Option.getOrUndefined),
     view: (group) =>

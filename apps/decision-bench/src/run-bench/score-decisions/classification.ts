@@ -4,18 +4,18 @@ import { ConfusionMatrix } from "ml-confusion-matrix";
 import { NOUL_THRESHOLD } from "#/run-bench/item/index.ts";
 import type { Item, Scored } from "#/run-bench/item/index.ts";
 
-/** @hime5 decision-bench.run-bench.classification.none */
-export const NONE = 0;
+/** @hime5 decision-bench.run-bench.classification.lowest */
+export const LOWEST = 0;
 
 /** @hime5 decision-bench.run-bench.classification.full */
 export const FULL = 1;
 
-/** @hime5 decision-bench.run-bench.classification.two */
-const TWO = 2;
+/** @hime5 decision-bench.run-bench.classification.f1-weight */
+const F1_WEIGHT = 2;
 
 export const mean = (values: readonly number[]): number => {
-  if (values.length === NONE) {
-    return NONE;
+  if (values.length === LOWEST) {
+    return LOWEST;
   }
   return Num.sumAll(values) / values.length;
 };
@@ -76,7 +76,7 @@ const finiteOrZero = (value: number): number => {
   if (Number.isFinite(value)) {
     return value;
   }
-  return NONE;
+  return LOWEST;
 };
 
 export const balancedAccuracy = (rows: readonly Scored[]): number => {
@@ -85,7 +85,7 @@ export const balancedAccuracy = (rows: readonly Scored[]): number => {
   return mean(
     pipe(
       classes,
-      Arr.filter((label) => confusion.getPositiveCount(label) > NONE),
+      Arr.filter((label) => confusion.getPositiveCount(label) > LOWEST),
       Arr.map((label) => confusion.getTruePositiveRate(label)),
     ),
   );
@@ -114,7 +114,7 @@ export const macroF1Chance = (rows: readonly Scored[]): number => {
             rows,
             Arr.filter((row) => goldOf(row) === label),
           ).length / Math.max(FULL, rows.length);
-        return (TWO * prevalence * guess) / Math.max(Number.EPSILON, prevalence + guess);
+        return (F1_WEIGHT * prevalence * guess) / Math.max(Number.EPSILON, prevalence + guess);
       }),
     ),
   );

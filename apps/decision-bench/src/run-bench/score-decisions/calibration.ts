@@ -6,8 +6,8 @@ import type { TaskResult } from "#/bench-summary/index.ts";
 import { NOUL_THRESHOLD } from "#/run-bench/item/index.ts";
 import type { ChoiceItem, Decision, NoulItem, Scored } from "#/run-bench/item/index.ts";
 
-/** @hime5 decision-bench.run-bench.calibration.none */
-const NONE = 0;
+/** @hime5 decision-bench.run-bench.calibration.lowest */
+const LOWEST = 0;
 
 /** @hime5 decision-bench.run-bench.calibration.full */
 const FULL = 1;
@@ -51,9 +51,9 @@ const choiceForecast = (item: ChoiceItem, decision: Decision): Option.Option<For
   }
   return Option.map(Option.fromNullishOr(decision.probabilities), (probabilities) => {
     const labels = Rec.keys(item.options);
-    const probabilityOf = (label: string): number => probabilities[label] ?? NONE;
+    const probabilityOf = (label: string): number => probabilities[label] ?? LOWEST;
     const confidence = Math.max(
-      NONE,
+      LOWEST,
       ...pipe(
         labels,
         Arr.map((label) => probabilityOf(label)),
@@ -105,7 +105,7 @@ export const calibrationOf = (rows: readonly Scored[]): TaskResult["test"]["cali
     rows,
     Arr.flatMap((row) => Option.toArray(forecastOf(row))),
   );
-  if (forecasts.length === NONE) {
+  if (forecasts.length === LOWEST) {
     return { status: "unavailable" };
   }
   const samples = pipe(

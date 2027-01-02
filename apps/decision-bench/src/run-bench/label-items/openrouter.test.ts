@@ -9,8 +9,8 @@ import { BenchStore } from "#/run-bench/store.ts";
 
 import { makeOpenRouterAdapter } from "./openrouter.ts";
 
-/** @hime5 decision-bench.run-bench.openrouter.test.item */
-const ITEM: Item = {
+/** @hime5 decision-bench.run-bench.openrouter.test.question */
+const QUESTION: Item = {
   id: "rules-1",
   type: "noul",
   text: "社員が上限を超える額を申請した。",
@@ -26,8 +26,8 @@ const ITEM: Item = {
 /** @hime5 decision-bench.run-bench.openrouter.test.question-id */
 const QUESTION_ID = "q";
 
-/** @hime5 decision-bench.run-bench.openrouter.test.one */
-const ONE = 1;
+/** @hime5 decision-bench.run-bench.openrouter.test.attempt */
+const ATTEMPT = 1;
 
 /** @hime5 decision-bench.run-bench.openrouter.test.twice */
 const TWICE = 2;
@@ -92,12 +92,12 @@ const askOnce = Effect.fn(function* askOnce(replies: readonly Reply[]) {
           skipsCache: headers["cf-aig-skip-cache"],
         }),
       );
-      const [next = OVER_BUDGET] = yield* Ref.getAndUpdate(left, Arr.drop(ONE));
+      const [next = OVER_BUDGET] = yield* Ref.getAndUpdate(left, Arr.drop(ATTEMPT));
       return HttpClientResponse.fromWeb(request, Response.json(next.body, { status: next.status }));
     }),
   );
   const outcome = yield* makeOpenRouterAdapter("acme/decider", "choice").pipe(
-    Effect.flatMap(({ decide }) => decide(ITEM)),
+    Effect.flatMap(({ decide }) => decide(QUESTION)),
     Effect.provideService(HttpClient.HttpClient, client),
     Effect.provideService(ConfigProvider.ConfigProvider, ConfigProvider.fromEnv({ env: ENV })),
     Effect.provideService(BenchStore, UNCACHED),
@@ -134,7 +134,7 @@ const asksAgain = Effect.fn(function* test() {
 
 const stopsAtTheLimit = Effect.fn(function* test() {
   const { outcome, requests } = yield* askOnce([OVER_BUDGET, ANSWERED]);
-  deepStrictEqual([outcome.status, requests.length], ["failed", ONE]);
+  deepStrictEqual([outcome.status, requests.length], ["failed", ATTEMPT]);
 });
 
 it.effect("a question goes to OpenRouter through the gateway", goesThroughTheGateway);

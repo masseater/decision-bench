@@ -6,7 +6,7 @@ import { SPLIT_MARK } from "#/benchmark/display-label.ts";
 import { percent } from "#/benchmark/format.ts";
 import { METRIC_NAMES } from "#/benchmark/metric-names.ts";
 import type { TaskInfo } from "#/benchmark/ranking.ts";
-import { summary } from "#/benchmark/summary.ts";
+import { isChoice, summary } from "#/benchmark/summary.ts";
 import type { LabelStats } from "#/benchmark/summary.ts";
 import { messages } from "#/config/index.ts";
 import type { Note } from "#/ui/index.ts";
@@ -29,7 +29,7 @@ const goldNote = (stats: Readonly<LabelStats>): Note => {
 };
 
 const splitNotes = (task: Readonly<TaskInfo>): readonly Note[] => {
-  if (task.format === "choice") {
+  if (isChoice(task)) {
     return [splitNote()];
   }
   return [];
