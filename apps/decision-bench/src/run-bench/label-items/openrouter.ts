@@ -1,6 +1,3 @@
-import { OpenRouter } from "@openrouter/sdk";
-import { HTTPClient } from "@openrouter/sdk/lib/http.js";
-import type { DecisionsRequest, DecisionsResponse } from "@openrouter/sdk/models";
 import {
   Array as Arr,
   Clock,
@@ -9,12 +6,16 @@ import {
   Effect,
   Option,
   pipe,
+  Predicate,
   Record as Rec,
   Redacted,
   Result,
+  Schedule,
   Schema,
   Order,
 } from "effect";
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import type { HttpClientError } from "effect/http";
 
 import { isSplitChoice } from "#/bench-summary/index.ts";
 import type { ChoiceVia } from "#/bench-summary/index.ts";
@@ -49,24 +50,39 @@ const ATTRIBUTION = {
   "X-OpenRouter-App-Visibility": "hidden",
 } as const;
 
-type Frozen<Value> = Value extends object
-  ? { readonly [Key in keyof Value]: Frozen<Value[Key]> }
-  : Value;
-/** @hime5 decision-bench.run-bench.openrouter.answers */
-type Answers = Frozen<DecisionsResponse["answers"]>;
-type Answer = Answers[string];
+/** @hime5 decision-bench.run-bench.openrouter.through-gateway */
+const THROUGH_GATEWAY = {
+  "cf-aig-metadata": '{"tool":"decision-bench","repo":"masseater/decision-bench"}',
+  "cf-aig-skip-cache": "true",
+} as const;
 
-const decodeKnown = (answer: Answer): Option.Option<Decision> => {
-  if (answer.type === "choice" || answer.type === "noul" || answer.type === "score") {
-    return Schema.decodeUnknownOption(DecisionSchema)(answer);
-  }
-  return Option.none();
-};
+/** @hime5 decision-bench.run-bench.openrouter.first-server-error */
+const FIRST_SERVER_ERROR = 500;
 
-const decodeAnswer = (answer: Answer | undefined): Option.Option<Decision> =>
-  Option.flatMap(Option.fromNullishOr(answer), decodeKnown);
+/** @hime5 decision-bench.run-bench.openrouter.retry */
+const RETRY = { times: 5, schedule: Schedule.exponential("500 millis") };
 
-const noulOf = (answer: Answer): Option.Option<number> =>
+/** @hime5 decision-bench.run-bench.openrouter.response */
+const Response = Schema.Struct({
+  answers: Schema.Record(Schema.String, Schema.Unknown),
+  usage: Schema.Struct({ cost: Schema.optionalKey(Schema.Finite) }),
+});
+
+type Answers = (typeof Response.Type)["answers"];
+
+/** @hime5 decision-bench.run-bench.openrouter.questions */
+type Questions = Readonly<Record<string, Question>>;
+
+/** @hime5 decision-bench.run-bench.openrouter.question */
+interface Question {
+  readonly type: Item["type"];
+  readonly instructions: string;
+  readonly criteria: Item["options"];
+}
+
+const decodeAnswer = Schema.decodeUnknownOption(DecisionSchema);
+
+const noulOf = (answer: unknown): Option.Option<number> =>
   Option.flatMap(decodeAnswer(answer), (decision) => {
     if (decision.type !== "noul") {
       return Option.none();
@@ -82,18 +98,11 @@ const failed = (reason: string, latencyMs: number): Outcome => ({
   latencyMs,
 });
 
-const toQuestions = (item: Readonly<Item>): DecisionsRequest["questions"] => {
-  const instructions = item.criteria;
-  if (item.type === "choice") {
-    return { [QUESTION_ID]: { type: item.type, instructions, criteria: item.options } };
-  }
-  if (item.type === "noul") {
-    return { [QUESTION_ID]: { type: item.type, instructions, criteria: item.options } };
-  }
-  return { [QUESTION_ID]: { type: item.type, instructions, criteria: [...item.options] } };
-};
+const toQuestions = ({ type, criteria, options }: Readonly<Item>): Questions => ({
+  [QUESTION_ID]: { type, instructions: criteria, criteria: options },
+});
 
-const toSplitQuestions = (item: Readonly<ChoiceItem>): DecisionsRequest["questions"] =>
+const toSplitQuestions = (item: Readonly<ChoiceItem>): Questions =>
   Rec.fromEntries(
     pipe(
       Rec.toEntries(item.options),
@@ -168,29 +177,30 @@ const toOutcome = (
     onSome: (decision) => ({ status: "answered", decision, latencyMs, costUsd }),
   });
 
+const isWorthAnotherTry = ({ response }: HttpClientError.HttpClientError): boolean =>
+  Predicate.isUndefined(response) || response.status >= FIRST_SERVER_ERROR;
+
+type Sent = Effect.Effect<
+  typeof Response.Type,
+  HttpClientError.HttpClientError | Schema.SchemaError
+>;
+
 const callSystemOne = Effect.fn(function* callSystemOne(
-  create: (item: Readonly<Item>) => Promise<DecisionsResponse>,
+  send: Sent,
   item: Readonly<Item>,
   via: ChoiceVia,
 ) {
   const started = yield* Clock.currentTimeMillis;
-  const response = yield* Effect.tryPromise({
-    try: () => create(item),
-    catch: String,
-  }).pipe(Effect.result);
+  const response = yield* Effect.result(send);
   const latencyMs = (yield* Clock.currentTimeMillis) - started;
   if (Result.isFailure(response)) {
-    return failed(response.failure, latencyMs);
+    return failed(String(response.failure), latencyMs);
   }
   const { answers, usage } = response.success;
-  return toOutcome(item, via, {
-    answers,
-    costUsd: usage.cost ?? NO_COST,
-    latencyMs,
-  });
+  return toOutcome(item, via, { answers, costUsd: usage.cost ?? NO_COST, latencyMs });
 });
 
-const questionsOf = (item: Readonly<Item>, via: ChoiceVia): DecisionsRequest["questions"] => {
+const questionsOf = (item: Readonly<Item>, via: ChoiceVia): Questions => {
   if (item.type === "choice" && isSplitChoice({ format: item.type, choiceVia: via })) {
     return toSplitQuestions(item);
   }
@@ -207,27 +217,47 @@ const cacheKey = (model: string, item: Readonly<Item>, via: ChoiceVia): unknown 
   return { model, request: toRequest(item) };
 };
 
+/** @hime5 decision-bench.run-bench.openrouter.settings */
+const settings = Config.all({
+  account: Config.NonEmptyString("CLOUDFLARE_ACCOUNT_ID"),
+  gateway: Config.NonEmptyString("CLOUDFLARE_AI_GATEWAY_ID").pipe(Config.withDefault("default")),
+  gatewayToken: Config.Redacted("CLOUDFLARE_API_TOKEN"),
+  apiKey: Config.Redacted("OPENROUTER_API_KEY"),
+});
+
+/** @hime5 decision-bench.run-bench.openrouter.make-client */
+const makeClient = Effect.gen(function* makeClient() {
+  const { account, gateway, gatewayToken, apiKey } = yield* settings;
+  const url = `https://gateway.ai.cloudflare.com/v1/${account}/${gateway}/openrouter/v1/systemone`;
+  const request = HttpClientRequest.post(url).pipe(
+    HttpClientRequest.setHeaders({ ...ATTRIBUTION, ...THROUGH_GATEWAY }),
+    HttpClientRequest.setHeader("cf-aig-authorization", `Bearer ${Redacted.value(gatewayToken)}`),
+    HttpClientRequest.bearerToken(apiKey),
+  );
+  const client = (yield* HttpClient.HttpClient).pipe(
+    HttpClient.filterStatusOk,
+    HttpClient.retry({ ...RETRY, while: isWorthAnotherTry }),
+  );
+  return (body: unknown): Sent =>
+    client
+      .execute(request.pipe(HttpClientRequest.bodyJsonUnsafe(body)))
+      .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(Response)));
+});
+
 /** @internal */
 export const makeOpenRouterAdapter = Effect.fn(function* makeOpenRouterAdapter(
   model: string,
   via: ChoiceVia,
 ) {
-  const apiKey = yield* Config.Redacted("OPENROUTER_API_KEY");
-  const headers = ATTRIBUTION;
-  const httpClient = new HTTPClient().addHook("beforeRequest", (request) => {
-    for (const [name, value] of Rec.toEntries(headers)) {
-      request.headers.set(name, value);
-    }
-  });
-  const client = new OpenRouter({ apiKey: Redacted.value(apiKey), httpClient });
-  const create = (item: Readonly<Item>): Promise<DecisionsResponse> =>
-    client.systemOne.create({
-      decisionsRequest: { model, state: item.text, questions: questionsOf(item, via) },
-    });
+  const send = yield* makeClient;
   const cached = yield* makeCache(`openrouter-${modelSlug(model)}`, OutcomeSchema, isAnswered);
+  const ask = (item: Readonly<Item>): Effect.Effect<Outcome> => {
+    const sent = send({ model, state: item.text, questions: questionsOf(item, via) });
+    return callSystemOne(sent, item, via);
+  };
   const adapter: DecisionAdapter = {
     model,
-    decide: (item) => cached(cacheKey(model, item, via), callSystemOne(create, item, via)),
+    decide: (item) => cached(cacheKey(model, item, via), ask(item)),
   };
   return adapter;
 });

@@ -1,14 +1,4 @@
-import {
-  DecisionsChoiceAnswer$inboundSchema,
-  DecisionsNoulAnswer$inboundSchema,
-  DecisionsScoreAnswer$inboundSchema,
-} from "@openrouter/sdk/models";
-import type {
-  DecisionsChoiceAnswer,
-  DecisionsNoulAnswer,
-  DecisionsScoreAnswer,
-} from "@openrouter/sdk/models";
-import { Array as Arr, Schema, pipe } from "effect";
+import { Schema } from "effect";
 
 /** @hime5 decision-bench.run-bench.item.common */
 const common = {
@@ -66,24 +56,25 @@ export type ChoiceItem = typeof ChoiceItemSchema.Type;
 export type NoulItem = typeof NoulItemSchema.Type;
 export type ScoreItem = typeof ScoreItemSchema.Type;
 
-/** @hime5 decision-bench.run-bench.item.decision */
-export type Decision = DecisionsChoiceAnswer | DecisionsNoulAnswer | DecisionsScoreAnswer;
-
-/** @hime5 decision-bench.run-bench.item.answer-schemas */
-const ANSWER_SCHEMAS = [
-  DecisionsChoiceAnswer$inboundSchema,
-  DecisionsNoulAnswer$inboundSchema,
-  DecisionsScoreAnswer$inboundSchema,
-];
-
-const isDecision = (input: unknown): input is Decision =>
-  pipe(
-    ANSWER_SCHEMAS,
-    Arr.some((schema) => schema.safeParse(input).success),
-  );
+/** @hime5 decision-bench.run-bench.item.probabilities */
+const Probabilities = Schema.optionalKey(Schema.Record(Schema.String, Schema.Finite));
 
 /** @hime5 decision-bench.run-bench.item.decision-schema */
-export const DecisionSchema = Schema.declare(isDecision);
+export const DecisionSchema = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("choice"),
+    choice: Schema.String,
+    probabilities: Probabilities,
+  }),
+  Schema.Struct({ type: Schema.Literal("noul"), noul: Schema.Finite }),
+  Schema.Struct({
+    type: Schema.Literal("score"),
+    score: Schema.Finite,
+    probabilities: Probabilities,
+  }),
+]);
+
+export type Decision = typeof DecisionSchema.Type;
 
 /** @hime5 decision-bench.run-bench.item.outcome-schema */
 export const OutcomeSchema = Schema.Union([

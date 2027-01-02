@@ -198,12 +198,12 @@ catalogs:
     '@effect/sql-sqlite-node':
       specifier: 4.2.3
       version: 4.2.3
+    '@effect/vitest':
+      specifier: 4.2.3
+      version: 4.2.3
     '@fontsource-variable/roboto-flex':
       specifier: 6.0.1
       version: 6.0.1
-    '@openrouter/sdk':
-      specifier: 1.5.291
-      version: 1.5.291
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -214,8 +214,8 @@ catalogs:
       specifier: 0.7.5
       version: 0.7.5
     '@r_masseater/msch':
-      specifier: 0.216.16
-      version: 0.216.16
+      specifier: 0.221.2
+      version: 0.221.2
     '@r_masseater/node-repo':
       specifier: 0.21.3
       version: 0.21.3
@@ -338,7 +338,7 @@ importers:
         version: 0.81.1
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.16(82c5b608f4d7dc67a8c74a4f7fe94132)
+        version: 0.221.2(82c5b608f4d7dc67a8c74a4f7fe94132)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -406,12 +406,12 @@ importers:
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.81.1
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(vitest@5.1.2)
       '@fontsource-variable/roboto-flex':
         specifier: 'catalog:'
         version: 6.0.1
-      '@openrouter/sdk':
-        specifier: 'catalog:'
-        version: 1.5.291
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0
@@ -1003,6 +1003,12 @@ packages:
     resolution: {integrity: sha512-liAZwhn4FL0bZhk1okjYGDxD37Wl1iZwdH+z/7F1PMwqOTW+CkRP1My5/5sDs5OwNLYJa2oSPemOQJSxVIgH4Q==}
     hasBin: true
 
+  '@effect/vitest@4.2.3':
+    resolution: {integrity: sha512-+CUFXhWGzpPxSqjBW+crPtbHO8DhjcjJJQY98I7wySjGnd/utzj02K2NkyD6aEmjitvtPejDdv0FYTXkFLZ5pw==}
+    peerDependencies:
+      effect: ^4.2.3
+      vitest: '>=5.0.0 <6.0.0'
+
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
@@ -1519,9 +1525,6 @@ packages:
   '@npmcli/promise-spawn@10.0.2':
     resolution: {integrity: sha512-fDvd0c/hc1EG7bKmKlCYSjnLnZCONg5m425oR/suBOs/jVCpoKj3K2sCdCCw6VNJkWM6bnlPFZ9xfNB+5yLn2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-
-  '@openrouter/sdk@1.5.291':
-    resolution: {integrity: sha512-KL+WgtzDz1J4mTQTFzZMHMH1fSBUYjG0lMpf0nIOKnpiNoB/XH9DiMQSd4+kc4LgtNwQgQrNszmPnA2a9Xq3uw==}
 
   '@opentelemetry/api@1.10.0':
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
@@ -2356,15 +2359,15 @@ packages:
       '@anthropic-ai/claude-agent-sdk':
         optional: true
 
-  '@r_masseater/agent-md-rules@0.5.2':
-    resolution: {integrity: sha512-gk0t0zxYT43xjfbbpnEw4W2wxw+eGZoagrB2T7Qh/+k41SSpoEYHC7T+thCts70raEVKpC4ADzwaqmdN6YzNJA==}
+  '@r_masseater/agent-md-rules@0.5.4':
+    resolution: {integrity: sha512-RuPzTSjeDuc12EMM55tqRhrYlznKU5ZFBAxw9VCKwOqxZ5tHltF3NAzWorCJtSGWV3IophpIapx1RvatwRFSvA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       '@effect/platform-node-shared': ^4.2.0
       '@effect/sql-sqlite-node': '>=4.1.5'
       '@r_masseater/y8': ~0.37.1
-      '@r_masseater/y8-rules': ~0.8.3
+      '@r_masseater/y8-rules': ~0.8.4
       effect: ^4.2.0
     peerDependenciesMeta:
       '@r_masseater/y8':
@@ -2543,8 +2546,8 @@ packages:
       tsrs: '>=7.1.0-beta.tsrs7'
       vite-plus: '>=1.10.0'
 
-  '@r_masseater/msch@0.216.16':
-    resolution: {integrity: sha512-+01o4aQr5otSNXHrVaA3rdjvsGTbDbcPBYEx8thu1KQLUhpe5ja0oXitjhNdTQgy2Hcy1EECQhwOznfVSi6h2Q==}
+  '@r_masseater/msch@0.221.2':
+    resolution: {integrity: sha512-Dk6PO7L3reCbD0mTSv7k540opMjiGt3ulpClcl2R7bnw7ELsiWX58vBLyIY4gjdrFip0rFf3bEvcfeJi6JGfCg==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -7631,6 +7634,11 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.81.1
       '@effect/tsgo-win32-x64': 0.81.1
 
+  '@effect/vitest@4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(vitest@5.1.2)':
+    dependencies:
+      effect: 4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(happy-dom@21.0.4)
+
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.9.1
@@ -8030,10 +8038,6 @@ snapshots:
   '@npmcli/promise-spawn@10.0.2':
     dependencies:
       which: 7.0.0
-
-  '@openrouter/sdk@1.5.291':
-    dependencies:
-      zod: 4.6.7
 
   '@opentelemetry/api@1.10.0': {}
 
@@ -8850,7 +8854,7 @@ snapshots:
       - '@r_masseater/quinvaro'
       - string-width
 
-  '@r_masseater/agent-md-rules@0.5.2(0e96926fa350af05cef1da955720db06)':
+  '@r_masseater/agent-md-rules@0.5.4(0e96926fa350af05cef1da955720db06)':
     dependencies:
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
       '@effect/sql-sqlite-node': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
@@ -8996,7 +9000,7 @@ snapshots:
       tsrs: 7.1.0
       vite-plus: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)
 
-  '@r_masseater/msch@0.216.16(82c5b608f4d7dc67a8c74a4f7fe94132)':
+  '@r_masseater/msch@0.221.2(82c5b608f4d7dc67a8c74a4f7fe94132)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
@@ -9011,7 +9015,7 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
       '@r_masseater/agent-effect-plugins': 0.27.0(@anthropic-ai/claude-agent-sdk@0.3.358(@anthropic-ai/sdk@1.23.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(supports-color@10.2.2)(zod@4.6.7))(zod@4.6.7))(@effect/platform-node-shared@4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(minimatch@11.0.31))(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(string-width@9.0.0)
-      '@r_masseater/agent-md-rules': 0.5.2(0e96926fa350af05cef1da955720db06)
+      '@r_masseater/agent-md-rules': 0.5.4(0e96926fa350af05cef1da955720db06)
       '@r_masseater/fu4': 0.33.3(6f7b6d65299c665b92af3e457fe755cb)
       '@r_masseater/fu4-rules': 0.9.3(e8a210e4e9703123561018a6788367d5)
       '@r_masseater/glossary': 0.2.3
@@ -9051,6 +9055,7 @@ snapshots:
       mdast-util-from-markdown: 2.1.0(supports-color@10.2.2)
       mdast-util-frontmatter: 2.0.1(supports-color@10.2.2)
       mdast-util-gfm: 3.1.0(supports-color@10.2.2)
+      mdast-util-to-string: 4.0.0
       micromark-extension-frontmatter: 2.0.0
       micromark-extension-gfm: 3.0.0
       minimatch: 11.0.31
