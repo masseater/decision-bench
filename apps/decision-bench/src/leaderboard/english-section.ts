@@ -115,6 +115,7 @@ export const EnglishSection = <Msg>({
       Text(
         Link(html, {
           href: `${englishSource.url}/tree/${englishSource.commit}`,
+          external: true,
           tone: LINK_TONE,
         }),
         { size: "sm" },
