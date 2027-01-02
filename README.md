@@ -6,11 +6,13 @@ Decision Bench scores Japanese decision models on the same problems and ranks th
 
 ## Usage
 
-Install [Vite+](https://viteplus.dev), which installs the packages and runs every task, and get an API key of [OpenRouter](https://openrouter.ai), through which the runner asks each model. The page is written in TypeScript with [Effect](https://effect.website) and [plover](https://github.com/masseater/plover) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/), deployed with [Alchemy](https://alchemy.run).
+Install [Vite+](https://viteplus.dev), which installs the packages and runs every task, and get an API key of [OpenRouter](https://openrouter.ai) and a token for the [AI Gateway](https://developers.cloudflare.com/ai-gateway/) of Cloudflare, through which the runner asks each model. The page is written in TypeScript with [Effect](https://effect.website) and [plover](https://github.com/masseater/plover) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/), deployed with [Alchemy](https://alchemy.run).
 
 ```sh
 vp install
 export OPENROUTER_API_KEY=your-key
+export CLOUDFLARE_ACCOUNT_ID=your-account
+export CLOUDFLARE_API_TOKEN=your-token
 vp run -r bench
 ```
 
