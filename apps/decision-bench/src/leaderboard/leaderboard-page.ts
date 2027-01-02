@@ -1,4 +1,4 @@
-import { Heading, Link, Stack, tones } from "@r_masseater/plover/ui";
+import { Heading, Link, Stack, hrefOf, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { FlaskConical, Tag } from "lucide";
@@ -26,7 +26,7 @@ const taskLinks = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["section"]["a
     children: pipe(
       tasks,
       Arr.map((info) => {
-        const href = AppRoute.print(AppRoute.Task({ params: { task: info.task } }));
+        const href = hrefOf(AppRoute, AppRoute.Task({ params: { task: info.task } }));
         return Stack(html.article, { gap: "sm" })
           .key(info.task)
           .children(

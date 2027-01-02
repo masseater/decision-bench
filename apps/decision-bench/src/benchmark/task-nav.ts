@@ -1,5 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, List, Text } from "@r_masseater/plover/ui";
+import { Link, List, Text, hrefOf } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -20,8 +20,8 @@ const navLink = <Msg>({
   target: AppRouteType;
   text: LocalizedText;
 }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
-  const path = AppRoute.print(target);
-  const current = Option.liftPredicate(path, (shown) => shown === AppRoute.print(route));
+  const path = hrefOf(AppRoute, target);
+  const current = Option.liftPredicate(path, (shown) => shown === hrefOf(AppRoute, route));
   const link = Link(html, { href: path, quiet: true });
   const marked = current.pipe(Option.as("page" as const), Option.getOrUndefined);
   return html.li.key(path).children(

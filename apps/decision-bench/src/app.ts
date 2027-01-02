@@ -1,12 +1,11 @@
-import { PathSiteStage, pathSitePages } from "@r_masseater/cloudflare-site/path-site-pages";
+import { PathSiteStage } from "@r_masseater/cloudflare-site/path-site-pages";
 import { layout, page, pages } from "@r_masseater/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { tasks } from "#/benchmark/index.ts";
-import { AppRoute, BASE_PATH, SITE_TITLE, messages } from "#/config/index.ts";
+import { AppRoute, messages } from "#/config/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
-import { theme } from "#/theme.ts";
 
 import { AppMessage, AppModel, initialState, sortedBy, toggledSeries } from "./model.ts";
 import { notFoundHead, pageHeadOf, pageOf } from "./page.ts";
@@ -52,19 +51,13 @@ export const app = pages(AppRoute, {
     Task: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
   },
   notFound: { head: notFoundHead, view: NotFoundPage },
-  ...pathSitePages({
-    basePath: BASE_PATH,
-    name: SITE_TITLE,
-    indexed: true,
-    routes: ["/", "/tasks/:task"],
-  }),
-  theme,
+  published: true,
   i18n: messages,
   prerender: [
-    AppRoute.print(AppRoute.Leaderboard()),
+    "/",
     ...pipe(
       tasks,
-      Arr.map(({ task }) => AppRoute.print(AppRoute.Task({ params: { task } }))),
+      Arr.map(({ task }) => `/tasks/${task}` as const),
     ),
   ],
 });
