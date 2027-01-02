@@ -9,7 +9,6 @@ const METHOD_URL = "https://masseater.dev/slog/mst-ja-decision-bench#採点";
 
 /** @stability experimental */
 export const MethodLink = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["a"]["attr"]> =>
-  Text(Link(html, { href: METHOD_URL, tone: tones().primary }), { size: "sm" }).children(
-    Icon(html, { node: BookOpen }),
-    messages.text("methodLink"),
-  );
+  Text(Link(html, { href: METHOD_URL, external: true, tone: tones().primary }), {
+    size: "sm",
+  }).children(Icon(html, { node: BookOpen }), messages.text("methodLink"));
