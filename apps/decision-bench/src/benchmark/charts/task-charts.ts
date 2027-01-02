@@ -7,7 +7,7 @@ import { Figure } from "#/ui/index.ts";
 
 import { BarChart } from "./bar-chart.ts";
 import { ModelKey } from "./model-key.ts";
-import { COST_AXIS, LATENCY_AXIS } from "./scatter-points.ts";
+import { COST_AXIS, LATENCY_AXIS } from "./scatter-axes.ts";
 import { ScoreScatter } from "./score-scatter.ts";
 import { skillRows, skillTitle } from "./skill-rows.ts";
 

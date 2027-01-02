@@ -26,8 +26,8 @@ const OPUS_SAMPLE = 200;
 /** @hime5 decision-bench.run-bench.build-jnli-command.label-concurrency */
 const LABEL_CONCURRENCY = 4;
 
-/** @hime5 decision-bench.run-bench.build-jnli-command.first */
-const FIRST = 0;
+/** @hime5 decision-bench.run-bench.build-jnli-command.start */
+const START = 0;
 
 /** @hime5 decision-bench.run-bench.build-jnli-command.jglue-commit */
 const JGLUE_COMMIT = "6f071c09316baae89c3d083a90985b4b1cb9968c";
@@ -98,7 +98,7 @@ export const buildJnli = Command.make("build-jnli", {}, () =>
     const source = yield* Config.String("JNLI_VALID_JSON");
     const rows = yield* readJsonl(JnliRowSchema, source);
     const ordered = yield* orderRows(rows);
-    const labeled = yield* Effect.forEach(ordered.slice(FIRST, OPUS_SAMPLE), labelRow, {
+    const labeled = yield* Effect.forEach(ordered.slice(START, OPUS_SAMPLE), labelRow, {
       concurrency: LABEL_CONCURRENCY,
     });
     const items = [

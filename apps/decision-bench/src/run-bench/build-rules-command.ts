@@ -87,7 +87,7 @@ const regulationSchema = {
   additionalProperties: false,
 };
 
-const situationSchema = (answer: string): object => ({
+const situationSchema = (answer: string): Readonly<{ type: string; description: string }> => ({
   type: "string",
   description: `問いの答えが「${answer}」になる、社員や部署が実際に取った行動の事例（2〜5文）`,
 });

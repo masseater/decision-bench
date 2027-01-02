@@ -19,31 +19,25 @@ export type DetailRow = Readonly<{ name: LocalizedText; value: LocalizedText }>;
  */
 export type Detail = Readonly<{ title: LocalizedText; rows: readonly DetailRow[] }>;
 
-/**
- * @hime5 decision-bench.detail-card.card-side
- * @stability experimental
- */
-export type CardSide = PlotCorner;
+/** @hime5 decision-bench.detail-card.center-percent */
+const CENTER_PERCENT = 50;
 
-/** @hime5 decision-bench.detail-card.half */
-const HALF = 50;
-
-const horizontalAway = (across: number): CardSide["x"] => {
-  if (across > HALF) {
+const horizontalAway = (across: number): PlotCorner["x"] => {
+  if (across > CENTER_PERCENT) {
     return "start";
   }
   return "end";
 };
 
-const verticalAway = (down: number): CardSide["y"] => {
-  if (down > HALF) {
+const verticalAway = (down: number): PlotCorner["y"] => {
+  if (down > CENTER_PERCENT) {
     return "top";
   }
   return "bottom";
 };
 
 /** @stability experimental */
-export const sideAwayFrom = ({ x, y }: Readonly<{ x: number; y: number }>): CardSide => ({
+export const sideAwayFrom = ({ x, y }: Readonly<{ x: number; y: number }>): PlotCorner => ({
   x: horizontalAway(x),
   y: verticalAway(y),
 });
@@ -53,7 +47,7 @@ export const DetailCard = <Msg>({
   html,
   detail,
   side,
-}: Readonly<{ html: Html.H<Msg>; detail: Detail; side: CardSide }>): ReturnType<
+}: Readonly<{ html: Html.H<Msg>; detail: Detail; side: PlotCorner }>): ReturnType<
   Html.H<Msg>["div"]["attr"]
 > =>
   PlotNote(html.div, side).children(

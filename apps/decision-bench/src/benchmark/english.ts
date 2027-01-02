@@ -42,8 +42,8 @@ export type EnglishRow = Readonly<{
 
 const JAPANESE_TASK: TaskId = TaskIdSchema.enums.rules;
 
-/** @hime5 decision-bench.english.empty */
-const EMPTY: Reference = {
+/** @hime5 decision-bench.english.not-loaded */
+const NOT_LOADED: Reference = {
   source: { name: "", url: "", commit: "", retrievedAt: "", license: "" },
   models: [],
 };
@@ -51,7 +51,7 @@ const EMPTY: Reference = {
 /** @hime5 decision-bench.english.reference */
 const reference = Option.getOrElse(
   Schema.decodeOption(ReferenceSchema)(referenceJson),
-  (): Reference => EMPTY,
+  (): Reference => NOT_LOADED,
 );
 
 const japaneseOf = (result: TaskResult): readonly Scores[] => {

@@ -63,9 +63,6 @@ export class Opus extends Context.Service<
   }
 >()("decision-bench/run-bench/runtime/Opus") {}
 
-/** @hime5 decision-bench.run-bench.runtime.opus-services */
-type OpusServices = FileSystem.FileSystem;
-
 const keepWhen = (keep: boolean): Duration.Duration => {
   if (keep) {
     return Duration.infinity;
@@ -173,7 +170,7 @@ const keepAll = (): boolean => true;
 
 /** @hime5 decision-bench.run-bench.runtime.make-opus */
 const makeOpus = Effect.gen(function* makeOpus() {
-  const services = yield* Effect.context<OpusServices>();
+  const services = yield* Effect.context<FileSystem.FileSystem>();
   const cached = yield* makeCache("opus", OpusRowSchema, keepAll);
   const lookup = (request: Prompt & Readonly<{ sample: number }>): Effect.Effect<OpusRow> =>
     cached(

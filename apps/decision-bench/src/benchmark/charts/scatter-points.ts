@@ -1,32 +1,16 @@
-import { Array as Arr, pipe, Number as Num } from "effect";
+import { Array as Arr, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
-import { toPercentPoints } from "#/benchmark/format.ts";
 import { tintOf } from "#/benchmark/model-color.ts";
 import { ORIGIN } from "#/benchmark/plot/index.ts";
 import type { Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
-import { messages } from "#/config/index.ts";
 
 import { placeLabels } from "./label-placement.ts";
 import type { LabelSpot } from "./label-placement.ts";
 import { taskDetail } from "./model-detail.ts";
+import { toPercentPoints } from "./percent-points.ts";
 import type { Axis, ScatterPoint } from "./score-scatter-model.ts";
-
-/** @hime5 decision-bench.scatter-points.headroom */
-const HEADROOM = 1.3;
-
-/** @hime5 decision-bench.scatter-points.latency-step */
-const LATENCY_STEP = 100;
-
-/** @hime5 decision-bench.scatter-points.min-cost-usd */
-const MIN_COST_USD = 0.1;
-
-/** @hime5 decision-bench.scatter-points.cost-digits */
-const COST_DIGITS = 3;
-
-/** @hime5 decision-bench.scatter-points.cost-step */
-const COST_STEP = 10;
 
 /** @hime5 decision-bench.scatter-points.unit */
 const UNIT = 1;
@@ -39,28 +23,6 @@ const PLOT_HEIGHT = 170;
 
 /** @hime5 decision-bench.scatter-points.no-spot */
 const NO_SPOT: LabelSpot = { dx: ORIGIN, dy: ORIGIN, ring: "near" };
-
-/**
- * @hime5 decision-bench.scatter-points.latency-axis
- * @stability experimental
- */
-export const LATENCY_AXIS: Axis = {
-  name: "p50 ms",
-  title: () => messages.text("skillByLatency"),
-  upper: (max) => Math.ceil((max * HEADROOM) / LATENCY_STEP) * LATENCY_STEP,
-  format: String,
-};
-
-/**
- * @hime5 decision-bench.scatter-points.cost-axis
- * @stability experimental
- */
-export const COST_AXIS: Axis = {
-  name: "USD",
-  title: () => messages.text("skillByCost"),
-  upper: (max) => Math.max(Math.ceil(max * HEADROOM * COST_STEP) / COST_STEP, MIN_COST_USD),
-  format: (value) => `$${Num.round(value, COST_DIGITS)}`,
-};
 
 /**
  * @hime5 decision-bench.scatter-points.scatter-plot

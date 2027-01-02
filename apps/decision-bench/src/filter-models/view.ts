@@ -24,8 +24,8 @@ export const scopes = (): readonly Readonly<{ value: ScopeValue; text: Localized
   { value: Scope.enums.all, text: messages.text("allModels", { count: summary.models.length }) },
 ];
 
-/** @hime5 decision-bench.view.first */
-const FIRST = 0;
+/** @hime5 decision-bench.view.start */
+const START = 0;
 
 const narrow = <Item>({
   items,
@@ -44,7 +44,7 @@ const narrow = <Item>({
   if (view.scope === Scope.enums.all) {
     return matches;
   }
-  return matches.slice(FIRST, TOP_COUNT);
+  return matches.slice(START, TOP_COUNT);
 };
 
 export const visibleEntries = ({
